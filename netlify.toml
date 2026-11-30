@@ -1,0 +1,119 @@
+# Netlify-oppsett for sidemakeren.no
+# Ingen byggesteg: nettstedet er ren HTML og CSS.
+
+[build]
+  publish = "."
+
+# ---------------------------------------------------------------------------
+# 301 fra nordtech.as
+# Virker når nordtech.as og www.nordtech.as er lagt til som domenealias
+# på DETTE Netlify-nettstedet (Domain management → Add domain alias).
+# Stien beholdes, og reglene under sender gamle filnavn videre til nye sider.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "https://nordtech.as/*"
+  to = "https://sidemakeren.no/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://nordtech.as/*"
+  to = "https://sidemakeren.no/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.nordtech.as/*"
+  to = "https://sidemakeren.no/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.nordtech.as/*"
+  to = "https://sidemakeren.no/:splat"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------------------
+# Gamle filnavn (fra nordtech.as og den gamle porteføljen)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/tjenester.html"
+  to = "/tjenester/"
+  status = 301
+
+[[redirects]]
+  from = "/pakke.html"
+  to = "/tjenester/"
+  status = 301
+
+[[redirects]]
+  from = "/pakke"
+  to = "/tjenester/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio.html"
+  to = "/prosjekter/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/prosjekter/"
+  status = 301
+
+[[redirects]]
+  from = "/work.html"
+  to = "/prosjekter/"
+  status = 301
+
+[[redirects]]
+  from = "/om.html"
+  to = "/om-meg/"
+  status = 301
+
+[[redirects]]
+  from = "/om"
+  to = "/om-meg/"
+  status = 301
+
+[[redirects]]
+  from = "/about.html"
+  to = "/om-meg/"
+  status = 301
+
+[[redirects]]
+  from = "/kontakt.html"
+  to = "/kontakt/"
+  status = 301
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/kontakt/"
+  status = 301
+
+# ---------------------------------------------------------------------------
+# Headere
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
