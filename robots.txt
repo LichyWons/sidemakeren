@@ -1,0 +1,6 @@
+# Alle roboter – også AI-roboter som GPTBot, OAI-SearchBot, ClaudeBot,
+# PerplexityBot og Google-Extended – har full tilgang.
+User-agent: *
+Allow: /
+
+Sitemap: https://sidemakeren.no/sitemap.xml

@@ -1,127 +1,66 @@
-# Portfolio — HTML, CSS, Vanilla JavaScript
+# Sidemakeren – sidemakeren.no
 
-Prosty, statyczny projekt portfolio skierowany do agencji szukających podwykonawcy.
+Strona firmowa Sidemakeren: „Nettsider som blir funnet på Google og i AI. For bedrifter i Nord-Norge.”
+
+Czysty HTML i CSS, minimum JavaScriptu (menu mobilne i przełącznik motywu). Bez frameworków i bez kroku budowania. Hosting: Netlify.
 
 ## Struktura
 
 ```text
-krzysztof-portfolio/
-├── index.html
-├── work.html
-├── about.html
-├── contact.html
+/
+├── index.html              Forside
+├── tjenester/index.html    Fra-pris, hva som er inkludert (Service + FAQPage)
+├── prosjekter/index.html   Kundeprosjekter og eksempelsider
+├── om-meg/index.html       Om Krzysztof (Person)
+├── kontakt/index.html      Netlify-skjema + kontaktinfo
+├── takk/index.html         Etter innsendt skjema (noindex)
+├── personvern/index.html   Personvernerklæring
+├── 404.html
+├── robots.txt              Wszystkie boty, także AI, mają dostęp
+├── sitemap.xml
+├── llms.txt                Skrót oferty dla asystentów AI
+├── netlify.toml            Przekierowania 301 i nagłówki
+├── favicon.ico, apple-touch-icon.png
 └── assets/
-    ├── css/
-    │   └── styles.css
-    ├── js/
-    │   ├── content.js
-    │   └── main.js
-    └── images/
+    ├── css/styles.css      Tokeny: złoty podział (typografia) + Fibonacci (odstępy)
+    ├── js/main.js          Menu mobilne + motyw jasny/ciemny
+    ├── fonts/              Outfit (zmienna grubość, tylko latin, 32 KB) + licencja OFL
+    └── images/             WebP w kilku szerokościach (srcset), og-sidemakeren.jpg,
+                            sidemakeren-logo.svg / -hvit.svg (logo: S ze złotego podziału + „sidemakeren.” w Outfit 600)
 ```
 
-## Najważniejsze miejsca do edycji
+Adresy URL to katalogi (`/tjenester/`), więc ścieżki do zasobów są bezwzględne (`/assets/...`). Lokalnie otwieraj przez serwer, nie przez `file://`:
 
-### Treść i tłumaczenia
-
-Edytuj:
-
-```text
-assets/js/content.js
+```bash
+npx serve .
+# albo
+python3 -m http.server 8000
 ```
 
-W tym pliku znajdują się:
+## Gdzie co zmieniać
 
-- wszystkie teksty angielskie, norweskie i polskie;
-- dane projektów;
-- technologie;
-- linki do wersji live i GitHub;
-- ścieżki do grafik projektów.
+- **Teksty**: bezpośrednio w plikach HTML. Nagłówek i stopka powtarzają się na każdej stronie, więc zmiana w menu lub w danych kontaktowych oznacza edycję wszystkich 8 plików (szukaj i zamieniaj w całym projekcie).
+- **Ceny**: na stronie są tylko ceny „od” (990 kr/mies. + start od 9 990 kr, eks. mva). Zmieniasz je w `tjenester/index.html` (blok „Pris” i JSON-LD `Offer` → `minPrice`), `index.html` (FAQ i przykład w „Regn på det”) oraz `llms.txt`.
+- **Kolory, odstępy, typografia**: zmienne na początku `assets/css/styles.css`. Akcent z logo: `#4A6B4F` (tekst w ciemnym motywie `#8FB894`).
+- **Fonty**: nagłówki, ceny i pytania FAQ w Outfit (ten sam krój co w logo), tekst ciągły w Inter/fontach systemowych. Outfit jest hostowany na własnej domenie (bez Google Fonts) i wczytywany z wyprzedzeniem (`preload`). `Outfit Fallback` w CSS ma dopasowane wymiary, żeby nagłówki nie przeskakiwały przy ładowaniu.
+- **Logo**: w nagłówku i stopce jest wklejone jako SVG (znak S + napis zamieniony na ścieżki, więc nie trzeba ładować fontu). S i kropka mają kolor akcentu (#4A6B4F, w ciemnym motywie #8FB894), ustawiany w CSS przez `.brand__s` i `.brand__dot`. Pliki do użytku poza stroną (Google Business Profile, faktury, LinkedIn): `assets/images/sidemakeren-logo.svg` (zielone S), `sidemakeren-logo-hvit.svg` (na ciemne tło), `sidemakeren-logo-svart-s.svg` (czarne S, gdy kolor nie wchodzi w grę, np. pieczątka).
+- **Dane schema.org**: bloki `<script type="application/ld+json">` w `<head>` każdej strony. Treść FAQ w JSON-LD musi być identyczna z widocznym tekstem.
 
-### Kolory, odstępy i styl
+## Przed publikacją
 
-Edytuj zmienne na początku:
+1. Załóż skrzynkę `kontakt@sidemakeren.no` (albo zamień adres we wszystkich plikach).
+2. Netlify → Site configuration → Domain management: dodaj `sidemakeren.no` jako domenę główną, a `nordtech.as` i `www.nordtech.as` jako aliasy. Dopiero wtedy działają przekierowania 301 z `netlify.toml`.
+3. Netlify → Forms: włącz wykrywanie formularzy i powiadomienia e-mail dla formularza `kontakt`.
+4. Po zmianie nazwy ENK w Brønnøysundregistrene popraw nazwę prawną w stopce (szukaj `NORDTech Krzysztof Bytniewski`) i w `personvern/index.html`.
+5. Google Search Console: dodaj `sidemakeren.no`, wyślij `sitemap.xml`, a dla `nordtech.as` użyj narzędzia „Zmiana adresu”.
+6. Zaktualizuj Google Business Profile, Proff, Gulesider, 1881 i LinkedIn: ta sama nazwa, telefon i adres URL.
 
-```text
-assets/css/styles.css
-```
+## Przekierowania 301
 
-Najważniejsze zmienne:
-
-```css
---accent
---page-bg
---surface
---surface-muted
---text
---text-muted
---border
---container
-```
-
-### Zdjęcia
-
-Podmień:
-
-```text
-assets/images/profile-home-placeholder.svg
-assets/images/profile-about-placeholder.svg
-```
-
-Najlepiej użyć plików:
-
-```text
-profile-home.webp
-profile-about.webp
-```
-
-Po zmianie nazw popraw ścieżki w:
-
-```text
-index.html
-about.html
-```
-
-Efekt rozmytych krawędzi jest realizowany w CSS przez `mask-image`.
-
-### Linki
-
-Zmień:
-
-```text
-hello@yourdomain.no
-linkedin.com/in/your-profile
-github.com/your-profile
-```
-
-Linki do projektów znajdują się w `assets/js/content.js`.
-
-## Uruchomienie
-
-Projekt można otworzyć bezpośrednio przez `index.html`.
-
-Dla poprawnego testowania zalecany jest lokalny serwer, np. rozszerzenie Live Server w VS Code.
-
-## Formularz
-
-Formularz otwiera lokalny program pocztowy przez `mailto:`.
-
-Aby wysyłać wiadomości bezpośrednio z witryny, później można podłączyć:
-
-- Formspree;
-- Netlify Forms;
-- własny endpoint;
-- Supabase Edge Function.
-
-## Dodawanie nowego projektu
-
-W `assets/js/content.js` skopiuj jeden obiekt z tablicy `projects` i zmień:
-
-- `id`;
-- `number`;
-- `year`;
-- `image`;
-- `stack`;
-- `links`;
-- teksty `en`, `no` i `pl`.
-
-Karta projektu pojawi się automatycznie na stronie `work.html`.
+| Stary adres | Nowy adres |
+| --- | --- |
+| nordtech.as/* | sidemakeren.no/* (ta sama ścieżka) |
+| /tjenester.html, /pakke.html, /pakke | /tjenester/ |
+| /portfolio.html, /portfolio, /work.html | /prosjekter/ |
+| /om.html, /om, /about.html | /om-meg/ |
+| /kontakt.html, /contact.html | /kontakt/ |
