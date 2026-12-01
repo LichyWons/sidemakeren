@@ -9,6 +9,9 @@
 # Virker når nordtech.as og www.nordtech.as er lagt til som domenealias
 # på DETTE Netlify-nettstedet (Domain management → Add domain alias).
 # Stien beholdes, og reglene under sender gamle filnavn videre til nye sider.
+# NB: NORDTech er foretaket bak flere merker. Når de andre merkene har egne
+# nettsider, kan forsiden på nordtech.as bli en enkel oversiktsside over merkene –
+# behold da 301 for de gamle web-sidene (tjenester, pakke, portfolio, om, kontakt).
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "https://nordtech.as/*"
@@ -32,6 +35,39 @@
   from = "http://www.nordtech.as/*"
   to = "https://sidemakeren.no/:splat"
   status = 301
+  force = true
+
+# ---------------------------------------------------------------------------
+# Interne filer skal ikke vises på nettstedet (publish = "." publiserer hele repoet)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_build/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.git/*"
+  to = "/404.html"
+  status = 404
   force = true
 
 # ---------------------------------------------------------------------------

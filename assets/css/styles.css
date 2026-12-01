@@ -859,6 +859,60 @@ ol {
   }
 }
 
+/* Brødsmuler */
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.breadcrumbs li + li::before {
+  margin-right: var(--space-1);
+  content: '/';
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.breadcrumbs a:hover {
+  color: var(--text);
+}
+
+/* Kort som lenker: hele kortet er klikkbart via lenken i overskriften */
+.card--link {
+  position: relative;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.card--link a {
+  text-decoration: none;
+}
+
+.card--link a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.card--link:hover {
+  border-color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.card--link:focus-within {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.card--link .text-link {
+  margin-top: var(--space-1);
+}
+
 /* 9. PRISER ------------------------------------------------------------- */
 .price-block {
   gap: var(--space-3);
@@ -892,6 +946,39 @@ ol {
 .h3 {
   font-size: var(--step-1);
   letter-spacing: -0.01em;
+}
+
+/* Sammenligning av kjøpsmodeller (tjenester) */
+.compare dl {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.compare dt {
+  color: var(--accent-text);
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.compare dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card--accent {
+  border-color: var(--accent-text);
+  box-shadow: inset 0 3px 0 var(--accent-text);
+}
+
+.card--accent dd {
+  color: var(--text);
+}
+
+.compare__bottom {
+  margin-top: var(--space-5);
 }
 
 .section-note {
@@ -1261,7 +1348,175 @@ ol {
   }
 }
 
-/* 16. REDUSERT BEVEGELSE ------------------------------------------------- */
+/* 16. ARTIKLER ---------------------------------------------------------- */
+/* Én kolonne med lesebredde 61,8ch; avstander fra Fibonacci-skalaen */
+.article-title {
+  max-width: 22ch;
+  font-size: clamp(var(--step-3), 1.4rem + 2.6vw, var(--step-5));
+}
+
+.byline {
+  font-size: 0.875rem;
+}
+
+.byline a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.article {
+  max-width: var(--measure);
+}
+
+.article > * + * {
+  margin-top: var(--space-5);
+}
+
+.article section > * + *,
+.article-steps > li > * + * {
+  margin-top: var(--space-3);
+}
+
+.article section > h3 {
+  margin-top: var(--space-4);
+}
+
+.article h2:not(.eyebrow) {
+  max-width: none;
+  font-size: clamp(var(--step-2), 1.2rem + 1.2vw, var(--step-3));
+}
+
+.article a {
+  color: var(--text);
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.article a:hover {
+  color: var(--accent-text);
+}
+
+.article strong {
+  color: var(--text);
+}
+
+.article-answer {
+  border-left: 3px solid var(--accent-text);
+}
+
+.article-answer p {
+  color: var(--text);
+}
+
+.article-toc ol {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  counter-reset: toc;
+}
+
+.article-toc li {
+  counter-increment: toc;
+}
+
+.article-toc li::before {
+  margin-right: var(--space-2);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  content: counter(toc) '.';
+}
+
+.article-steps {
+  display: grid;
+  gap: var(--space-4);
+  counter-reset: steg;
+}
+
+.article-steps > li {
+  position: relative;
+  padding-left: var(--space-5);
+  counter-increment: steg;
+}
+
+.article-steps > li::before {
+  position: absolute;
+  top: -0.25rem;
+  left: 0;
+  display: grid;
+  width: var(--space-4);
+  height: var(--space-4);
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  content: counter(steg);
+}
+
+.article-list {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--muted);
+}
+
+.article-list li {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.article-list li::before {
+  position: absolute;
+  top: 0.65em;
+  left: 0.375rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-text);
+  content: '';
+}
+
+.article-sources ol {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  color: var(--muted);
+  font-size: 0.875rem;
+  list-style: decimal;
+  overflow-wrap: anywhere;
+}
+
+.article-author p {
+  font-size: 0.9375rem;
+}
+
+/* Bred skjerm: tekst og innholdsliste i gyllent snitt (1.618 : 1), listen følger med ved rulling */
+@media (min-width: 60em) {
+  .article {
+    display: grid;
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    max-width: none;
+  }
+
+  .article > * {
+    grid-column: 1;
+  }
+
+  .article > .article-toc {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    align-self: start;
+    margin-top: 0;
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--border);
+  }
+}
+
+/* 17. REDUSERT BEVEGELSE ------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

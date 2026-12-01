@@ -2,14 +2,24 @@
 
 Strona firmowa Sidemakeren: „Nettsider som blir funnet på Google og i AI. For bedrifter i Nord-Norge.”
 
-Czysty HTML i CSS, minimum JavaScriptu (menu mobilne i przełącznik motywu). Bez frameworków i bez kroku budowania. Hosting: Netlify.
+Czysty HTML i CSS, minimum JavaScriptu (menu mobilne i przełącznik motywu). Bez frameworków. Hosting: Netlify, bez kroku budowania po stronie Netlify – w repo leżą gotowe pliki HTML.
+
+**Strony HTML generuje skrypt `_build/build.py`** (Python 3, bez zależności). Teksty, ceny, FAQ, strony branżowe i artykuły zmieniasz w nim, a potem budujesz:
+
+```bash
+python3 _build/build.py .
+```
+
+Nie edytuj plików HTML ręcznie – następne budowanie je nadpisze. `assets/`, `robots.txt`, `llms.txt` i `netlify.toml` są zwykłymi plikami i edytujesz je bezpośrednio. Kontrola HTML: `npx html-validate -c _build/htmlvalidate.json "**/*.html"`.
 
 ## Struktura
 
 ```text
 /
 ├── index.html              Forside
-├── tjenester/index.html    Fra-pris, hva som er inkludert (Service + FAQPage)
+├── tjenester/index.html    Fra-pris, sammenligning over tre år, oppsigelse (Service + FAQPage)
+├── bransjer/               Oversikt + bygg, renhold, bilverksted, hytteutleie
+├── artikler/               Oversikt + artikler (Article + FAQPage, kilder)
 ├── prosjekter/index.html   Kundeprosjekter og eksempelsider
 ├── om-meg/index.html       Om Krzysztof (Person)
 ├── kontakt/index.html      Netlify-skjema + kontaktinfo
@@ -19,6 +29,7 @@ Czysty HTML i CSS, minimum JavaScriptu (menu mobilne i przełącznik motywu). Be
 ├── robots.txt              Wszystkie boty, także AI, mają dostęp
 ├── sitemap.xml
 ├── llms.txt                Skrót oferty dla asystentów AI
+├── _build/                 Generator stron (build.py) – zablokowany w netlify.toml
 ├── netlify.toml            Przekierowania 301 i nagłówki
 ├── favicon.ico, apple-touch-icon.png
 └── assets/
@@ -39,8 +50,8 @@ python3 -m http.server 8000
 
 ## Gdzie co zmieniać
 
-- **Teksty**: bezpośrednio w plikach HTML. Nagłówek i stopka powtarzają się na każdej stronie, więc zmiana w menu lub w danych kontaktowych oznacza edycję wszystkich 8 plików (szukaj i zamieniaj w całym projekcie).
-- **Ceny**: na stronie są tylko ceny „od” (990 kr/mies. + start od 9 990 kr, eks. mva). Zmieniasz je w `tjenester/index.html` (blok „Pris” i JSON-LD `Offer` → `minPrice`), `index.html` (FAQ i przykład w „Regn på det”) oraz `llms.txt`.
+- **Teksty**: w `_build/build.py` (stałe na górze: telefon, e-mail, nr org.; listy `HOME_FAQ`, `SERVICES_FAQ`, `INDUSTRY_PAGES`, `ARTICLES`, `COMPARE`). Nagłówek i stopka są wspólne dla wszystkich stron.
+- **Ceny**: na stronie są tylko ceny „od” (990 kr/mies. + start od 9 990 kr, eks. mva). Zmieniasz je w `_build/build.py` (blok „Pris”, `FROM_PRICE_OFFER`, rachunek na 3 lata, FAQ) oraz w `llms.txt`.
 - **Kolory, odstępy, typografia**: zmienne na początku `assets/css/styles.css`. Akcent z logo: `#4A6B4F` (tekst w ciemnym motywie `#8FB894`).
 - **Fonty**: nagłówki, ceny i pytania FAQ w Outfit (ten sam krój co w logo), tekst ciągły w Inter/fontach systemowych. Outfit jest hostowany na własnej domenie (bez Google Fonts) i wczytywany z wyprzedzeniem (`preload`). `Outfit Fallback` w CSS ma dopasowane wymiary, żeby nagłówki nie przeskakiwały przy ładowaniu.
 - **Logo**: w nagłówku i stopce jest wklejone jako SVG (znak S + napis zamieniony na ścieżki, więc nie trzeba ładować fontu). S i kropka mają kolor akcentu (#4A6B4F, w ciemnym motywie #8FB894), ustawiany w CSS przez `.brand__s` i `.brand__dot`. Pliki do użytku poza stroną (Google Business Profile, faktury, LinkedIn): `assets/images/sidemakeren-logo.svg` (zielone S), `sidemakeren-logo-hvit.svg` (na ciemne tło), `sidemakeren-logo-svart-s.svg` (czarne S, gdy kolor nie wchodzi w grę, np. pieczątka).
@@ -51,9 +62,13 @@ python3 -m http.server 8000
 1. Załóż skrzynkę `kontakt@sidemakeren.no` (albo zamień adres we wszystkich plikach).
 2. Netlify → Site configuration → Domain management: dodaj `sidemakeren.no` jako domenę główną, a `nordtech.as` i `www.nordtech.as` jako aliasy. Dopiero wtedy działają przekierowania 301 z `netlify.toml`.
 3. Netlify → Forms: włącz wykrywanie formularzy i powiadomienia e-mail dla formularza `kontakt`.
-4. Po zmianie nazwy ENK w Brønnøysundregistrene popraw nazwę prawną w stopce (szukaj `NORDTech Krzysztof Bytniewski`) i w `personvern/index.html`.
+4. Sprawdź, czy nazwa prawna w stopce i w `personvern/index.html` (`NORDTech Krzysztof Bytniewski`, org.nr 937 309 295) zgadza się z wpisem w Brønnøysundregistrene.
 5. Google Search Console: dodaj `sidemakeren.no`, wyślij `sitemap.xml`, a dla `nordtech.as` użyj narzędzia „Zmiana adresu”.
 6. Zaktualizuj Google Business Profile, Proff, Gulesider, 1881 i LinkedIn: ta sama nazwa, telefon i adres URL.
+
+## Marki pod NORDTech
+
+Sidemakeren to marka (nie osobna firma) pod ENK NORDTech Krzysztof Bytniewski. Pod tym samym ENK działają też marka handyman/remonty i wynajem aut. Każda strona marki musi pokazywać nazwę firmy i nr org. (tu: stopka), a w schema.org wskazywać tę samą firmę (`parentOrganization` → `#nordtech`, ten sam `identifier`).
 
 ## Przekierowania 301
 

@@ -3,14 +3,16 @@
 > Sidemakeren lager nettsider som blir funnet på Google og i AI, for bedrifter i Nord-Norge. Nettsidene leveres med fast månedspris som inkluderer hosting, SSL, lokal SEO, strukturert data, endringer og en månedlig rapport. Ingen bindingstid, tre måneders oppsigelse.
 
 - Drives av: Krzysztof Bytniewski, Bogen i Ofoten (Nordland)
-- Område: hele Nord-Norge (Nordland, Troms og Finnmark)
+- Område: Narvik, Harstad, Evenes og resten av Ofoten, samt hele Nord-Norge (Lofoten, Vesterålen, Bodø, Tromsø, Nordland, Troms og Finnmark)
 - Telefon: +47 41 37 86 46
 - E-post: kontakt@sidemakeren.no
-- Org.nr.: 937 309 295
+- Foretak: NORDTech Krzysztof Bytniewski (enkeltpersonforetak), org.nr. 937 309 295. Sidemakeren er et merke under dette foretaket.
 
 ## Pris
 
 - Fra 990 kr per måned + oppstart fra 9 990 kr, eks. mva.
+- Over tre år: fra 45 630 kr eks. mva (oppstart + 36 måneder), rundt 1 270 kr i måneden i snitt.
+- Oppsigelse: ingen bindingstid, tre måneders oppsigelsestid regnet fra den 1. i måneden etter oppsigelsen. Kunden får med seg alt som er laget (filer, tekster og bilder) – det er det oppstartsprisen dekker.
 - Endelig, fast pris etter en gratis vurdering. Prisen avhenger av antall sider, lokal synlighet (hvor mange steder og tjenester) og behov for endringer og oppfølging.
 - Alltid inkludert: skreddersydd nettside, hosting, SSL, backup, SEO-struktur, strukturert data, månedlig rapport, endringer og direkte kontakt.
 - Tilleggsløsninger (booking og integrasjoner, priskalkulator, ny front på eksisterende side): fra 19 900 kr eks. mva.
@@ -18,6 +20,14 @@
 ## Sider
 
 - [Tjenester og priser](https://sidemakeren.no/tjenester/): fra-pris, hva som er inkludert, hva som påvirker prisen, spørsmål og svar
+- [Bransjer](https://sidemakeren.no/bransjer/): oversikt over bransjeløsninger
+- [Nettside for byggefirma og håndverkere](https://sidemakeren.no/bransjer/bygg/)
+- [Nettside for renholdsfirma](https://sidemakeren.no/bransjer/renhold/)
+- [Nettside for bilverksted](https://sidemakeren.no/bransjer/bilverksted/)
+- [Nettside for hytteutleie og rorbuer](https://sidemakeren.no/bransjer/hytteutleie/)
+- [Artikler](https://sidemakeren.no/artikler/): praktiske artikler om nettsider, Google og AI
+- [Slik blir bedriften din anbefalt av ChatGPT og Googles AI](https://sidemakeren.no/artikler/bli-anbefalt-av-chatgpt/): hvor AI-assistentene henter lokale anbefalinger fra, sju grep som virker, med kilder
+- [Google-bedriftsprofil: slik setter du den opp riktig](https://sidemakeren.no/artikler/google-bedriftsprofil/): navn, kategori, serviceområde, verifisering, anmeldelser og tall, etter Googles retningslinjer
 - [Prosjekter](https://sidemakeren.no/prosjekter/): kundeprosjekter og eksempelsider
 - [Om meg](https://sidemakeren.no/om-meg/): hvem som står bak Sidemakeren
 - [Kontakt](https://sidemakeren.no/kontakt/): gratis vurdering, telefon og skjema
