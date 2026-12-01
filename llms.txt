@@ -25,6 +25,7 @@
 - [Nettside for hytteutleie og rorbuer](https://sidemakeren.no/bransjer/hytteutleie/)
 - [Artikler](https://sidemakeren.no/artikler/): praktiske artikler om nettsider, Google og AI
 - [Slik blir bedriften din anbefalt av ChatGPT og Googles AI](https://sidemakeren.no/artikler/bli-anbefalt-av-chatgpt/): hvor AI-assistentene henter lokale anbefalinger fra, sju grep som virker, med kilder
+- [Google-bedriftsprofil: slik setter du den opp riktig](https://sidemakeren.no/artikler/google-bedriftsprofil/): navn, kategori, serviceområde, verifisering, anmeldelser og tall, etter Googles retningslinjer
 - [Prosjekter](https://sidemakeren.no/prosjekter/): kundeprosjekter og eksempelsider
 - [Om meg](https://sidemakeren.no/om-meg/): hvem som står bak Sidemakeren
 - [Kontakt](https://sidemakeren.no/kontakt/): gratis vurdering, telefon og skjema
