@@ -859,6 +859,60 @@ ol {
   }
 }
 
+/* Brødsmuler */
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.breadcrumbs li + li::before {
+  margin-right: var(--space-1);
+  content: '/';
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.breadcrumbs a:hover {
+  color: var(--text);
+}
+
+/* Kort som lenker: hele kortet er klikkbart via lenken i overskriften */
+.card--link {
+  position: relative;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.card--link a {
+  text-decoration: none;
+}
+
+.card--link a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.card--link:hover {
+  border-color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.card--link:focus-within {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.card--link .text-link {
+  margin-top: var(--space-1);
+}
+
 /* 9. PRISER ------------------------------------------------------------- */
 .price-block {
   gap: var(--space-3);

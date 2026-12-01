@@ -18,6 +18,11 @@
 ## Sider
 
 - [Tjenester og priser](https://sidemakeren.no/tjenester/): fra-pris, hva som er inkludert, hva som påvirker prisen, spørsmål og svar
+- [Bransjer](https://sidemakeren.no/bransjer/): oversikt over bransjeløsninger
+- [Nettside for byggefirma og håndverkere](https://sidemakeren.no/bransjer/bygg/)
+- [Nettside for renholdsfirma](https://sidemakeren.no/bransjer/renhold/)
+- [Nettside for bilverksted](https://sidemakeren.no/bransjer/bilverksted/)
+- [Nettside for hytteutleie og rorbuer](https://sidemakeren.no/bransjer/hytteutleie/)
 - [Prosjekter](https://sidemakeren.no/prosjekter/): kundeprosjekter og eksempelsider
 - [Om meg](https://sidemakeren.no/om-meg/): hvem som står bak Sidemakeren
 - [Kontakt](https://sidemakeren.no/kontakt/): gratis vurdering, telefon og skjema
