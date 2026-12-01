@@ -9,6 +9,9 @@
 # Virker når nordtech.as og www.nordtech.as er lagt til som domenealias
 # på DETTE Netlify-nettstedet (Domain management → Add domain alias).
 # Stien beholdes, og reglene under sender gamle filnavn videre til nye sider.
+# NB: NORDTech er foretaket bak flere merker. Når de andre merkene har egne
+# nettsider, kan forsiden på nordtech.as bli en enkel oversiktsside over merkene –
+# behold da 301 for de gamle web-sidene (tjenester, pakke, portfolio, om, kontakt).
 # ---------------------------------------------------------------------------
 [[redirects]]
   from = "https://nordtech.as/*"

@@ -51,9 +51,13 @@ python3 -m http.server 8000
 1. Załóż skrzynkę `kontakt@sidemakeren.no` (albo zamień adres we wszystkich plikach).
 2. Netlify → Site configuration → Domain management: dodaj `sidemakeren.no` jako domenę główną, a `nordtech.as` i `www.nordtech.as` jako aliasy. Dopiero wtedy działają przekierowania 301 z `netlify.toml`.
 3. Netlify → Forms: włącz wykrywanie formularzy i powiadomienia e-mail dla formularza `kontakt`.
-4. Po zmianie nazwy ENK w Brønnøysundregistrene popraw nazwę prawną w stopce (szukaj `NORDTech Krzysztof Bytniewski`) i w `personvern/index.html`.
+4. Sprawdź, czy nazwa prawna w stopce i w `personvern/index.html` (`NORDTech Krzysztof Bytniewski`, org.nr 937 309 295) zgadza się z wpisem w Brønnøysundregistrene.
 5. Google Search Console: dodaj `sidemakeren.no`, wyślij `sitemap.xml`, a dla `nordtech.as` użyj narzędzia „Zmiana adresu”.
 6. Zaktualizuj Google Business Profile, Proff, Gulesider, 1881 i LinkedIn: ta sama nazwa, telefon i adres URL.
+
+## Marki pod NORDTech
+
+Sidemakeren to marka (nie osobna firma) pod ENK NORDTech Krzysztof Bytniewski. Pod tym samym ENK działają też marka handyman/remonty i wynajem aut. Każda strona marki musi pokazywać nazwę firmy i nr org. (tu: stopka), a w schema.org wskazywać tę samą firmę (`parentOrganization` → `#nordtech`, ten sam `identifier`).
 
 ## Przekierowania 301
 
