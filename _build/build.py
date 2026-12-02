@@ -207,6 +207,7 @@ FOOTER = f'''
               <li><a href="/bransjer/">Bransjer</a></li>
               <li><a href="/prosjekter/">Prosjekter</a></li>
               <li><a href="/artikler/">Artikler</a></li>
+              <li><a href="/frivillig/">Lag og foreninger</a></li>
               <li><a href="/om-meg/">Om meg</a></li>
               <li><a href="/kontakt/">Kontakt</a></li>
               <li><a href="/personvern/">Personvern</a></li>
@@ -869,6 +870,7 @@ def build_contact():
                 <option>Gratis vurdering</option>
                 <option>Ny nettside</option>
                 <option>Forbedre eksisterende nettside</option>
+                <option>Gratis nettside for lag eller forening</option>
                 <option>Annet</option>
               </select>
             </div>
@@ -1625,11 +1627,142 @@ def build_articles():
     for a in ARTICLES:
         build_article(a)
 
+# ---------------------------------------------------------------- LAG OG FORENINGER (gratis)
+# Vilkår avtalt 02.12.2026: 1–2 prosjekter i året, lokalt, foreningen betaler domenet,
+# lenke i bunnteksten, små endringer et par ganger i året. Første prosjekt: Związek Polaków w Narviku.
+FRIVILLIG_FAQ = [
+    ('Er det virkelig gratis?',
+     'Ja. Jeg tar ikke betalt for å lage nettsiden eller for hostingen. Foreningen betaler bare domenet og eventuell e-post.'),
+    ('Hvorfor gjør du dette?',
+     'Jeg bor i Ofoten og vil at lagene og foreningene her skal være lette å finne. Samtidig får jeg vist fram arbeidet mitt lokalt, og derfor ber jeg om en liten lenke i bunnteksten.'),
+    ('Hvem eier nettsiden?',
+     'Foreningen. Domenet registreres på dere, og vil dere flytte nettsiden senere, får dere med dere filene, tekstene og bildene.'),
+    ('Hvor mange foreninger tar du inn?',
+     'Ett eller to prosjekter i året, slik at hvert prosjekt får god tid. Det kan derfor bli litt ventetid.'),
+    ('Kan vi få endringer etter lansering?',
+     'Ja. Små endringer et par ganger i året er med. Trenger dere mer enn det, avtaler vi det på forhånd.'),
+]
+
+def build_frivillig():
+    path = '/frivillig/'
+    crumbs = [('Forside', '/'), ('Lag og foreninger', path)]
+    desc = 'Sidemakeren lager hvert år gratis nettside for ett eller to frivillige lag og foreninger i Ofoten og omegn. Slik søker dere, og dette er med.'
+    graph = [
+        {'@type': 'Service', '@id': SITE + path + '#tjeneste', 'name': 'Gratis nettside for lag og foreninger',
+         'serviceType': 'Nettside for frivillige organisasjoner', 'provider': {'@id': BUSINESS_ID},
+         'areaServed': BUSINESS['areaServed'],
+         'audience': {'@type': 'Audience', 'audienceType': 'Frivillige lag og foreninger'},
+         'description': desc, 'url': SITE + path,
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'NOK',
+                    'description': 'Nettside og hosting uten kostnad. Foreningen betaler domenet.'}},
+        faq_ld(FRIVILLIG_FAQ),
+        breadcrumb(crumbs),
+    ]
+    page = head('Gratis nettside for lag og foreninger | Sidemakeren', desc, path, graph)
+    page += header('')
+    page += f'''
+    <main id="innhold">
+      <section class="page-hero">
+        <div class="container">
+          {breadcrumbs_html(crumbs)}
+          <p class="eyebrow">Lag og foreninger</p>
+          <h1>Gratis nettside for lag og foreninger</h1>
+          <p class="lead">Hvert år lager jeg nettside gratis for ett eller to frivillige lag eller foreninger i Ofoten og omegn. Dere får en rask og enkel nettside, bygget for å bli funnet på Google og i AI – uten månedspris.</p>
+          <div class="button-row">
+            <a class="button button--primary" href="/kontakt/">Søk om nettside</a>
+            <a class="button button--ghost" href="#vilkar">Se vilkårene</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--bordered" aria-labelledby="hvem">
+        <div class="container golden">
+          <div class="stack">
+            <p class="eyebrow">Hvem kan søke?</p>
+            <h2 id="hvem">For lag som gjør noe for nærmiljøet</h2>
+            <p>Idrettslag, kor og korps, velforeninger, kulturforeninger, foreldreutvalg og innvandrerforeninger har ofte ingen budsjett til nettside – men folk må likevel finne dem. En enkel nettside gjør det lettere å få nye medlemmer, frivillige og sponsorer.</p>
+          </div>
+          <ul class="check-list">
+            <li>Frivillig lag eller forening uten fortjeneste</li>
+            <li>Holder til i Ofoten, Narvik, Evenes, Harstad eller omegn</li>
+            <li>Trenger en enkel nettside: hvem dere er, hva dere gjør og hvordan man blir med</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section--muted" aria-labelledby="vilkar">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Vilkår</p>
+            <h2 id="vilkar">Dette er med – og dette ber jeg om</h2>
+          </div>
+          <ul class="grid grid--3">
+            <li class="card">
+              <h3>Dette er med</h3>
+              <ul class="check-list">
+                <li>Nettside på én eller noen få sider, tilpasset mobil</li>
+                <li>Tekster som vi skriver sammen</li>
+                <li>Kontaktskjema</li>
+                <li>SEO-struktur og strukturert data for Google og AI</li>
+                <li>Hosting uten kostnad</li>
+                <li>Små endringer et par ganger i året</li>
+              </ul>
+            </li>
+            <li class="card">
+              <h3>Dette dekker foreningen</h3>
+              <ul class="check-list">
+                <li>Domenet, registrert på foreningen</li>
+                <li>E-post, hvis dere ønsker det</li>
+              </ul>
+            </li>
+            <li class="card card--accent">
+              <h3>Dette ber jeg om</h3>
+              <ul class="check-list">
+                <li>En liten lenke i bunnteksten: «Nettside: Sidemakeren»</li>
+                <li>At jeg kan vise nettsiden som eksempel på sidemakeren.no</li>
+              </ul>
+            </li>
+          </ul>
+          <p class="section-note">Jeg tar inn ett eller to prosjekter i året, så det kan bli litt ventetid.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="forste">
+        <div class="container golden">
+          <div class="stack">
+            <p class="eyebrow">Første prosjekt</p>
+            <h2 id="forste">Związek Polaków w Narviku</h2>
+            <p>Foreningen for polakker i Narvik er den første som får nettside gjennom ordningen. Nettsiden er under arbeid.</p>
+          </div>
+          <div class="stack">
+            <h3>Slik søker dere</h3>
+            <p>Send en kort melding via kontaktskjemaet og velg «Gratis nettside for lag eller forening». Skriv hva foreningen heter, hva dere driver med og hva nettsiden skal brukes til.</p>
+            <div class="button-row">
+              <a class="button button--primary" href="/kontakt/">Søk om nettside</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--bordered" aria-labelledby="sporsmal">
+        <div class="container golden golden--reverse">
+          <div class="stack">
+            <p class="eyebrow">Spørsmål og svar</p>
+            <h2 id="sporsmal">Det foreninger lurer på</h2>
+          </div>
+          {faq_html(FRIVILLIG_FAQ)}
+        </div>
+      </section>
+    </main>
+'''
+    page += FOOTER
+    write('frivillig/index.html', page)
+
 def build_sitemap():
     paths = ['/', '/tjenester/', '/bransjer/', '/bransjer/bygg/', '/bransjer/renhold/', '/bransjer/bilverksted/', '/bransjer/hytteutleie/',
-             '/artikler/'] + [f"/artikler/{a['slug']}/" for a in ARTICLES] + ['/prosjekter/', '/om-meg/', '/kontakt/', '/personvern/']
+             '/artikler/'] + [f"/artikler/{a['slug']}/" for a in ARTICLES] + ['/frivillig/', '/prosjekter/', '/om-meg/', '/kontakt/', '/personvern/']
     urls = '\n'.join(f'  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{UPDATED}</lastmod>\n  </url>' for p in paths)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 
-build_home(); build_services(); build_industries(); build_articles(); build_projects(); build_about(); build_contact()
+build_home(); build_services(); build_industries(); build_articles(); build_frivillig(); build_projects(); build_about(); build_contact()
 build_thanks(); build_privacy(); build_404(); build_sitemap()
