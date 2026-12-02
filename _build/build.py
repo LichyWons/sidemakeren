@@ -1628,17 +1628,18 @@ def build_articles():
         build_article(a)
 
 # ---------------------------------------------------------------- LAG OG FORENINGER (gratis)
-# Vilkår avtalt 02.12.2026: 1–2 prosjekter i året, lokalt, foreningen betaler domenet,
-# lenke i bunnteksten, små endringer et par ganger i året. Første prosjekt: Związek Polaków w Narviku.
+# Vilkår avtalt 02.12.2026: bidrag til lokalsamfunnet (ikke oppgitt antall per år), lokalt,
+# foreningen betaler domenet, lenke i bunnteksten, små endringer et par ganger i året.
+# Første prosjekt: Związek Polaków w Narviku.
 FRIVILLIG_FAQ = [
     ('Er det virkelig gratis?',
      'Ja. Jeg tar ikke betalt for å lage nettsiden eller for hostingen. Foreningen betaler bare domenet og eventuell e-post.'),
     ('Hvorfor gjør du dette?',
-     'Jeg bor i Ofoten og vil at lagene og foreningene her skal være lette å finne. Samtidig får jeg vist fram arbeidet mitt lokalt, og derfor ber jeg om en liten lenke i bunnteksten.'),
+     'Lag og foreninger gjør en stor jobb for nærmiljøet, ofte på dugnad. Dette er mitt bidrag til lokalsamfunnet i Ofoten. Samtidig får jeg vist fram arbeidet mitt lokalt, og derfor ber jeg om en liten lenke i bunnteksten.'),
     ('Hvem eier nettsiden?',
      'Foreningen. Domenet registreres på dere, og vil dere flytte nettsiden senere, får dere med dere filene, tekstene og bildene.'),
-    ('Hvor mange foreninger tar du inn?',
-     'Ett eller to prosjekter i året, slik at hvert prosjekt får god tid. Det kan derfor bli litt ventetid.'),
+    ('Kan alle foreninger få gratis nettside?',
+     'Ordningen gjelder frivillige lag og foreninger uten fortjeneste i Ofoten og omegn. Jeg tar inn nye prosjekter når jeg har kapasitet, så det kan bli litt ventetid.'),
     ('Kan vi få endringer etter lansering?',
      'Ja. Små endringer et par ganger i året er med. Trenger dere mer enn det, avtaler vi det på forhånd.'),
 ]
@@ -1646,7 +1647,7 @@ FRIVILLIG_FAQ = [
 def build_frivillig():
     path = '/frivillig/'
     crumbs = [('Forside', '/'), ('Lag og foreninger', path)]
-    desc = 'Sidemakeren lager hvert år gratis nettside for ett eller to frivillige lag og foreninger i Ofoten og omegn. Slik søker dere, og dette er med.'
+    desc = 'Som et bidrag til lokalsamfunnet lager Sidemakeren gratis nettside for frivillige lag og foreninger i Ofoten og omegn. Dette er med, og slik søker dere.'
     graph = [
         {'@type': 'Service', '@id': SITE + path + '#tjeneste', 'name': 'Gratis nettside for lag og foreninger',
          'serviceType': 'Nettside for frivillige organisasjoner', 'provider': {'@id': BUSINESS_ID},
@@ -1667,7 +1668,7 @@ def build_frivillig():
           {breadcrumbs_html(crumbs)}
           <p class="eyebrow">Lag og foreninger</p>
           <h1>Gratis nettside for lag og foreninger</h1>
-          <p class="lead">Hvert år lager jeg nettside gratis for ett eller to frivillige lag eller foreninger i Ofoten og omegn. Dere får en rask og enkel nettside, bygget for å bli funnet på Google og i AI – uten månedspris.</p>
+          <p class="lead">Lag og foreninger gjør en stor jobb for nærmiljøet, ofte på dugnad. Som mitt bidrag til lokalsamfunnet lager jeg gratis nettside for frivillige lag og foreninger i Ofoten og omegn: en rask og enkel nettside, bygget for å bli funnet på Google og i AI – uten månedspris.</p>
           <div class="button-row">
             <a class="button button--primary" href="/kontakt/">Søk om nettside</a>
             <a class="button button--ghost" href="#vilkar">Se vilkårene</a>
@@ -1723,7 +1724,7 @@ def build_frivillig():
               </ul>
             </li>
           </ul>
-          <p class="section-note">Jeg tar inn ett eller to prosjekter i året, så det kan bli litt ventetid.</p>
+          <p class="section-note">Jeg tar inn nye prosjekter når jeg har kapasitet, så det kan bli litt ventetid.</p>
         </div>
       </section>
 
