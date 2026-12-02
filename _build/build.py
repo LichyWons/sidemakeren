@@ -273,6 +273,15 @@ PROJECTS = [
         'points': ['Priskalkulator per kvadratmeter', 'Egne sider for hyttevask og flyttevask', 'Egen side for bedrifter og hytteutleiere'],
     },
     {
+        # Polsk navn: Związek Polaków w Narwiku. På sidemakeren.no brukes norsk navn.
+        # Når nettsiden er publisert: bytt url/link til foreningens domene.
+        'slug': 'polsk-forening-narvik', 'name': 'Polsk forening i Narvik', 'tag': 'Lag og foreninger', 'client': True,
+        'meta': 'Forening · Narvik', 'url': '/frivillig/', 'link': 'Les om gratis nettside for lag og foreninger',
+        'short': 'Gratis nettside for den polske foreningen i Narvik, med arrangementer, nyheter og innmelding. Under arbeid.',
+        'long': 'Nettside for den polske foreningen i Narvik, laget gratis som mitt bidrag til lokalsamfunnet. Foreningen samler polakker og alle som er interessert i polsk kultur, og tar vare på minnesteder knyttet til kampene om Narvik. Siden er på polsk og samler arrangementer, nyheter, bildegalleri og innmelding på ett sted. Nettsiden er under arbeid.',
+        'points': ['Kalender med arrangementer', 'Nyheter og bildegalleri', 'Innmelding og kontakt'],
+    },
+    {
         'slug': 'tm-nord-bygg', 'name': 'TM Nord Bygg', 'tag': 'Eksempelside', 'client': False,
         'meta': 'Tak og snekkerarbeid · Nord-Norge', 'url': 'https://tmnordbygg.netlify.app/', 'link': 'Se eksempelsiden',
         'short': 'Eksempelside for en byggebedrift innen tak- og snekkerarbeid.',
@@ -281,7 +290,7 @@ PROJECTS = [
     },
     {
         'slug': 'evenes-bygg', 'name': 'Evenes Bygg', 'tag': 'Eksempelside', 'client': False,
-        'meta': 'Snekkerservice · Evenes', 'url': 'https://evenesbygg.netlify.app/', 'link': 'Se eksempelsiden',
+        'meta': 'Snekkerservice · Evenes', 'url': 'https://evenesbygg.netlify.app/', 'link': 'Se eksempelsiden', 'home': False,
         'short': 'Eksempelside for en lokal snekkerbedrift i Evenes.',
         'long': 'Eksempelside for en lokal snekkerbedrift i Evenes, med tjenester, anmeldelser og en enkel vei til kontakt.',
         'points': ['Tjenester og anmeldelser', 'Lokal profil', 'Enkel kontakt'],
@@ -344,7 +353,7 @@ def build_home():
         faq_ld(HOME_FAQ),
     ]
     industries = '\n'.join(f'''            <li class="card card--link"><h3><a href="{h}">{t}</a></h3><p>{d}</p></li>''' for t, d, h in INDUSTRIES)
-    projects = ''.join(project_card(p) for p in PROJECTS)
+    projects = ''.join(project_card(p) for p in PROJECTS if p.get('home', True))
     portrait = picture('krzysztof-portrett', 'Krzysztof Bytniewski, webutvikler i Sidemakeren', [420, 640, 960],
                        '(min-width: 60em) 28rem, 21rem', 960, 1440, eager=True)
     page = head('Nettsider for bedrifter i Nord-Norge | Sidemakeren',
@@ -708,7 +717,7 @@ def build_projects():
         breadcrumb([('Forside', '/'), ('Prosjekter', '/prosjekter/')]),
     ]
     page = head('Prosjekter – nettsider for lokale bedrifter | Sidemakeren',
-                'Se nettsider laget av Sidemakeren, blant annet for Sirdal Renhold AS, og eksempelsider for byggebransjen i Nord-Norge.',
+                'Se nettsider laget av Sidemakeren, blant annet for Sirdal Renhold AS og Polsk forening i Narvik, og eksempelsider for byggebransjen i Nord-Norge.',
                 '/prosjekter/', graph)
     page += header('prosjekter')
     cards = ''.join(project_card(p, large=True) for p in PROJECTS)
@@ -1630,7 +1639,7 @@ def build_articles():
 # ---------------------------------------------------------------- LAG OG FORENINGER (gratis)
 # Vilkår avtalt 02.12.2026: bidrag til lokalsamfunnet (ikke oppgitt antall per år), lokalt,
 # foreningen betaler domenet, lenke i bunnteksten, små endringer et par ganger i året.
-# Første prosjekt: Związek Polaków w Narviku.
+# Første prosjekt: Polsk forening i Narvik (Związek Polaków w Narwiku).
 FRIVILLIG_FAQ = [
     ('Er det virkelig gratis?',
      'Ja. Jeg tar ikke betalt for å lage nettsiden eller for hostingen. Foreningen betaler bare domenet og eventuell e-post.'),
@@ -1732,8 +1741,11 @@ def build_frivillig():
         <div class="container golden">
           <div class="stack">
             <p class="eyebrow">Første prosjekt</p>
-            <h2 id="forste">Związek Polaków w Narviku</h2>
-            <p>Foreningen for polakker i Narvik er den første som får nettside gjennom ordningen. Nettsiden er under arbeid.</p>
+            <h2 id="forste">Polsk forening i Narvik</h2>
+            <p>Den polske foreningen i Narvik er den første som får nettside gjennom ordningen. Foreningen samler polakker og alle som er interessert i polsk kultur, og tar vare på minnesteder knyttet til kampene om Narvik. Nettsiden er under arbeid.</p>
+            <figure class="project-shot">
+              {picture('prosjekt-polsk-forening-narvik', 'Forsiden til nettsiden for Polsk forening i Narvik', [640, 1280], '(min-width: 60em) 36rem, 100vw', 1280, 800)}
+            </figure>
           </div>
           <div class="stack">
             <h3>Slik søker dere</h3>

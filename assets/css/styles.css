@@ -1060,6 +1060,22 @@ ol {
   transform: scale(1.025);
 }
 
+/* Skjermbilde av et prosjekt utenfor prosjektkort (f.eks. /frivillig/) */
+.project-shot {
+  margin: var(--space-2) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3);
+  background: var(--surface-2);
+}
+
+.project-shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
 .project-card__content {
   display: grid;
   align-content: start;

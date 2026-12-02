@@ -29,6 +29,6 @@
 - [Slik blir bedriften din anbefalt av ChatGPT og Googles AI](https://sidemakeren.no/artikler/bli-anbefalt-av-chatgpt/): hvor AI-assistentene henter lokale anbefalinger fra, sju grep som virker, med kilder
 - [Google-bedriftsprofil: slik setter du den opp riktig](https://sidemakeren.no/artikler/google-bedriftsprofil/): navn, kategori, serviceområde, verifisering, anmeldelser og tall, etter Googles retningslinjer
 - [Gratis nettside for lag og foreninger](https://sidemakeren.no/frivillig/): som et bidrag til lokalsamfunnet får frivillige lag og foreninger i Ofoten og omegn nettside og hosting gratis (nye prosjekter etter kapasitet); foreningen betaler domenet, lenke «Nettside: Sidemakeren» i bunnteksten
-- [Prosjekter](https://sidemakeren.no/prosjekter/): kundeprosjekter og eksempelsider
+- [Prosjekter](https://sidemakeren.no/prosjekter/): kundeprosjekter (Sirdal Renhold AS, Polsk forening i Narvik) og eksempelsider
 - [Om meg](https://sidemakeren.no/om-meg/): hvem som står bak Sidemakeren
 - [Kontakt](https://sidemakeren.no/kontakt/): gratis vurdering, telefon og skjema
