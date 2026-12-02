@@ -28,6 +28,7 @@
 - [Artikler](https://sidemakeren.no/artikler/): praktiske artikler om nettsider, Google og AI
 - [Slik blir bedriften din anbefalt av ChatGPT og Googles AI](https://sidemakeren.no/artikler/bli-anbefalt-av-chatgpt/): hvor AI-assistentene henter lokale anbefalinger fra, sju grep som virker, med kilder
 - [Google-bedriftsprofil: slik setter du den opp riktig](https://sidemakeren.no/artikler/google-bedriftsprofil/): navn, kategori, serviceområde, verifisering, anmeldelser og tall, etter Googles retningslinjer
+- [Gratis nettside for lag og foreninger](https://sidemakeren.no/frivillig/): ett eller to frivillige lag/foreninger i Ofoten og omegn per år får nettside og hosting gratis; foreningen betaler domenet, lenke «Nettside: Sidemakeren» i bunnteksten
 - [Prosjekter](https://sidemakeren.no/prosjekter/): kundeprosjekter og eksempelsider
 - [Om meg](https://sidemakeren.no/om-meg/): hvem som står bak Sidemakeren
 - [Kontakt](https://sidemakeren.no/kontakt/): gratis vurdering, telefon og skjema
