@@ -11,7 +11,39 @@ EMAIL = 'kontakt@sidemakeren.no'
 ORGNR = '937 309 295'
 LEGAL = 'NORDTech Krzysztof Bytniewski'
 BRREG = 'https://virksomhet.brreg.no/nb/oppslag/enheter/937309295'
-UPDATED = '2026-12-01'
+UPDATED = '2026-12-17'
+
+# ---------------------------------------------------------------- priser
+# Alle priser på nettstedet hentes herfra. Nettsiden betales én gang; hosting og serviceavtale velger kunden selv.
+PRICE_SITE = 10000       # nettside, fra-pris, én gang (inntil 5 sider)
+PRICE_HOSTING = 1790     # hosting per år
+PRICE_SERVICE = 490      # serviceavtale per måned (valgfri)
+PRICE_HOURLY = 850       # endringer uten avtale, per time (minst 30 minutter)
+PRICE_ADDON = 19900      # tilleggsløsninger, fra-pris
+CUSTOMER_VALUE = 3000    # eksempel i regnestykket på forsiden
+FIRST_YEAR = PRICE_SITE + PRICE_HOSTING                 # 11 790
+THREE_YEARS = PRICE_SITE + 3 * PRICE_HOSTING            # 15 370
+THREE_YEARS_SERVICE = THREE_YEARS + 36 * PRICE_SERVICE  # 33 010
+CUSTOMERS_NEEDED = -(-FIRST_YEAR // CUSTOMER_VALUE)     # rundet opp: 4
+
+# Mva-setningen står bare her. Blir foretaket mva-registrert, endrer du den her (og i llms.txt).
+MVA_NOTE = 'Foretaket er ikke mva-registrert i dag, så mva kommer ikke i tillegg.'
+
+# Svar som står likt på forsiden og /tjenester/.
+NO_LOCK_IN = ('Nei. Nettsiden betaler du én gang. Hosting faktureres for ett år om gangen og kan sies opp før neste periode. '
+              'Serviceavtalen har én måneds oppsigelse.')
+WHEN_TO_PAY = ('Halvparten når vi starter, og resten når nettsiden er klar til lansering. '
+               'Når alt er betalt, eier du alt som er laget. Domene betaler du selv.')
+
+def num(n):
+    """10000 -> '10 000' (vanlig mellomrom, til meta og JSON-LD)."""
+    return f'{n:,}'.replace(',', ' ')
+
+def nok(n):
+    """10000 -> '10&nbsp;000&nbsp;kr' (hardt mellomrom, til synlig tekst)."""
+    return f'{n:,}'.replace(',', '&nbsp;') + '&nbsp;kr'
+
+FROM_PRICE_META = f'Fra {num(PRICE_SITE)} kr, betalt én gang.'  # slutten av meta description på bransjesidene
 
 BUSINESS_ID = SITE + '/#bedrift'
 PERSON_ID = SITE + '/om-meg/#krzysztof'
@@ -21,13 +53,13 @@ BUSINESS = {
     '@id': BUSINESS_ID,
     'name': 'Sidemakeren',
     'slogan': 'Nettsider som blir funnet på Google og i AI. For bedrifter i Nord-Norge.',
-    'description': 'Sidemakeren lager raske nettsider med fast månedspris for lokale bedrifter i Nord-Norge, med lokal SEO, strukturert data og månedlig rapport.',
+    'description': 'Sidemakeren lager raske nettsider for lokale bedrifter i Nord-Norge, med lokal SEO og strukturert data. Nettsiden har fast pris og betales én gang.',
     'url': SITE + '/',
     'logo': SITE + '/apple-touch-icon.png',
     'image': SITE + '/assets/images/og-sidemakeren.jpg',
     'telephone': '+47 41 37 86 46',
     'email': EMAIL,
-    'priceRange': 'Fra 990 kr per måned eks. mva',
+    'priceRange': f'Fra {num(PRICE_SITE)} kr',
     'address': {
         '@type': 'PostalAddress',
         'addressLocality': 'Bogen i Ofoten',
@@ -323,13 +355,13 @@ def project_card(p, large=False):
 # ---------------------------------------------------------------- FORSIDE
 HOME_FAQ = [
     ('Hva koster en nettside hos Sidemakeren?',
-     'Prisen starter på 990 kr i måneden pluss oppstart fra 9 990 kr, eks. mva. Da får du nettside, hosting, SSL, SEO-struktur, månedlig rapport og endringer i løpet av året. Endelig pris avhenger av antall sider, hvor mange steder og tjenester du vil bli funnet på, og eventuelle tillegg som booking. Du får en fast pris etter en gratis vurdering. <a href="/tjenester/">Se hva som påvirker prisen</a>.'),
+     f'Fra {nok(PRICE_SITE)}, betalt én gang. Da får du inntil 5 sider med tekster og SEO-struktur. Hosting koster {nok(PRICE_HOSTING)} per år, og en serviceavtale kan du velge hvis du vil. Endelig pris avhenger av antall sider, hvor mange steder og tjenester du vil bli funnet på, og eventuelle tillegg som booking. Du får en fast pris etter en gratis vurdering. <a href="/tjenester/">Se hva som påvirker prisen</a>.'),
+    ('Når betaler jeg?', WHEN_TO_PAY),
     ('Hva betyr det at nettsiden blir funnet i AI?',
      'Stadig flere spør ChatGPT, Perplexity, Gemini eller Googles AI-svar om hvilken bedrift de bør velge. Disse verktøyene henter informasjon fra nettsider de kan lese og forstå. Jeg skriver tydelige tekster, legger inn strukturert data (schema.org) og sørger for at AI-roboter har tilgang, slik at bedriften din har best mulig forutsetninger for å bli nevnt. <a href="/artikler/bli-anbefalt-av-chatgpt/">Les mer om hvordan AI-assistentene finner bedrifter</a>.'),
     ('Kan du garantere førsteplass på Google?',
-     'Nei – og vær skeptisk til dem som gjør det. Ingen utenfor Google styrer rangeringen. Det jeg lover, er en ryddig prosess, en teknisk solid nettside og en rapport hver måned som viser hvordan det faktisk går.'),
-    ('Er det bindingstid?',
-     'Nei. Det er ingen bindingstid, bare tre måneders oppsigelsestid regnet fra den 1. i måneden etter at du sier opp. Sier du opp, får du med deg alt som er laget til nettsiden din.'),
+     'Nei – og vær skeptisk til dem som gjør det. Ingen utenfor Google styrer rangeringen. Det jeg lover, er en ryddig prosess og en teknisk solid nettside. Med serviceavtale får du også en månedlig rapport med tall fra Google.'),
+    ('Er det bindingstid?', NO_LOCK_IN),
     ('Hvor lang tid tar det å få ny nettside?',
      'Vanligvis 1–3 uker, avhengig av hvor mye innhold som skal på plass og hvor raskt vi får avklart detaljene.'),
     ('Jobber du bare med bedrifter i Ofoten?',
@@ -357,7 +389,7 @@ def build_home():
     portrait = picture('krzysztof-portrett', 'Krzysztof Bytniewski, webutvikler i Sidemakeren', [420, 640, 960],
                        '(min-width: 60em) 28rem, 21rem', 960, 1440, eager=True)
     page = head('Nettsider for bedrifter i Nord-Norge | Sidemakeren',
-                'Raske nettsider for bedrifter i Narvik, Harstad, Ofoten og hele Nord-Norge. Fra 990 kr/mnd med lokal SEO, synlighet i AI og rapport hver måned.',
+                f'Raske nettsider for bedrifter i Narvik, Harstad, Ofoten og hele Nord-Norge. Fra {num(PRICE_SITE)} kr, betalt én gang, med lokal SEO og synlighet i AI.',
                 '/', graph, og_title='Sidemakeren – nettsider som blir funnet på Google og i AI')
     page += header('hjem')
     page += f'''
@@ -367,14 +399,14 @@ def build_home():
           <div class="hero__content">
             <p class="eyebrow">Webdesign og SEO for bedrifter i Nord-Norge</p>
             <h1>Nettsider som blir funnet på Google og i AI</h1>
-            <p class="lead">Jeg lager raske nettsider for lokale bedrifter i Narvik, Harstad, Ofoten og resten av Nord-Norge – og følger dem opp hver måned, slik at flere kunder finner deg når de søker etter det du tilbyr.</p>
+            <p class="lead">Jeg lager raske nettsider for lokale bedrifter i Narvik, Harstad, Ofoten og resten av Nord-Norge, slik at flere kunder finner deg når de søker etter det du tilbyr.</p>
             <div class="button-row">
               <a class="button button--primary" href="/kontakt/">Få en gratis vurdering</a>
               <a class="button button--ghost" href="/tjenester/">Se priser</a>
             </div>
             <ul class="trust-list">
-              <li>Fra 990&nbsp;kr per måned</li>
-              <li>Ingen bindingstid</li>
+              <li>Fra {nok(PRICE_SITE)} – betal én gang</li>
+              <li>Ingen fast månedspris</li>
               <li>Lokal i Ofoten</li>
             </ul>
           </div>
@@ -416,16 +448,16 @@ def build_home():
           <div class="stack">
             <p class="eyebrow">Regn på det</p>
             <h2 id="regnestykke">Hva er én ny kunde verdt for deg?</h2>
-            <p>En nettside er ikke en utgift du tar én gang. Den er en selger som jobber døgnet rundt. Spørsmålet er ikke hva den koster, men hvor mange kunder den må gi før den har betalt seg.</p>
-            <p>Hver måned får du en rapport med tall fra Google, slik at du ser hva nettsiden gir – ikke bare hva den koster.</p>
+            <p>En nettside skal tjene inn det den koster. Spørsmålet er hvor mange nye kunder den må gi før den har betalt seg.</p>
+            <p>Nettsiden betaler du én gang. Hosting koster {nok(PRICE_HOSTING)} i året.</p>
           </div>
           <div class="stack">
             <dl class="calc">
-              <div><dt>Eksempelpris, første år<br><span class="note">11&nbsp;990&nbsp;kr oppstart + 12 × 1&nbsp;390&nbsp;kr</span></dt><dd>28&nbsp;670&nbsp;kr</dd></div>
-              <div><dt>Verdien av én ny kunde (eksempel)</dt><dd>3&nbsp;000&nbsp;kr</dd></div>
-              <div><dt>Nye kunder som trengs for å gå i null</dt><dd>10 i året</dd></div>
+              <div><dt>Eksempelpris, første år<br><span class="note">{nok(PRICE_SITE)} nettside + {nok(PRICE_HOSTING)} hosting</span></dt><dd>{nok(FIRST_YEAR)}</dd></div>
+              <div><dt>Verdien av én ny kunde (eksempel)</dt><dd>{nok(CUSTOMER_VALUE)}</dd></div>
+              <div><dt>Nye kunder som trengs for å gå i null</dt><dd>{CUSTOMERS_NEEDED} første år</dd></div>
             </dl>
-            <p class="note">Eksempel, eks. mva. Tallene dine avhenger av bransje, hva nettsiden skal inneholde og hva en kunde er verdt for deg. Jeg lover ikke resultater – jeg lover en tydelig prosess og ærlige tall hver måned.</p>
+            <p class="note">Eksempel. Tallene dine avhenger av bransje, hva nettsiden skal inneholde og hva en kunde er verdt for deg. Jeg lover ikke resultater – jeg lover en tydelig prosess og ærlige tall.</p>
           </div>
         </div>
       </section>
@@ -433,19 +465,19 @@ def build_home():
       <section class="section" aria-labelledby="inkludert">
         <div class="container golden golden--top">
           <div class="stack">
-            <p class="eyebrow">Nettside med abonnement</p>
-            <h2 id="inkludert">Alt du trenger – til fast pris hver måned</h2>
-            <p>Du får en nettside som blir fulgt opp – ikke en som blir stående urørt etter lansering. Jeg tar meg av det tekniske, og du har én fast månedspris å forholde deg til.</p>
+            <p class="eyebrow">Pris uten abonnement</p>
+            <h2 id="inkludert">Betal én gang – velg resten selv</h2>
+            <p>Du får en ferdig nettside som du eier. Etter lansering bestemmer du selv hvor mye hjelp du vil ha: bare hosting, en serviceavtale eller endringer på timepris.</p>
             <p><a class="text-link" href="/tjenester/">Se priser</a></p>
           </div>
           <ul class="check-list lead">
             <li>Skreddersydd nettside, håndkodet for fart</li>
-            <li>Hosting, SSL-sertifikat og backup</li>
+            <li>Inntil 5 sider, med tekster</li>
             <li>Lokal SEO og strukturert data</li>
-            <li>Endringer inkludert i månedsprisen</li>
-            <li>Månedlig rapport med tall fra Google</li>
+            <li>Fast pris før vi starter</li>
             <li>Direkte kontakt med meg</li>
-            <li>Ingen bindingstid</li>
+            <li>Du eier alt som er laget</li>
+            <li>Hosting og serviceavtale hvis du vil</li>
           </ul>
         </div>
       </section>
@@ -490,7 +522,7 @@ def build_home():
             <li><h3>Gratis vurdering</h3><p>Vi ser på hvordan bedriften din blir funnet i dag, og hva en ny nettside bør gi.</p></li>
             <li><h3>Plan og design</h3><p>Struktur, tekster og design tilpasset kundene dine – ikke en ferdig mal.</p></li>
             <li><h3>Bygging og lansering</h3><p>Vanligvis 1–3 uker. Du ser en forhåndsvisning og godkjenner før publisering.</p></li>
-            <li><h3>Oppfølging hver måned</h3><p>Rapport, endringer og små forbedringer – slik at nettsiden fortsetter å jobbe.</p></li>
+            <li><h3>Etter lansering</h3><p>Vil du ha hjelp videre, velger du en serviceavtale eller betaler for endringer når du trenger dem.</p></li>
           </ol>
         </div>
       </section>
@@ -514,36 +546,37 @@ def build_home():
 # ---------------------------------------------------------------- TJENESTER
 INCLUDED = [
     'Skreddersydd nettside, håndkodet for fart',
-    'Hosting, SSL-sertifikat og backup',
+    'Inntil 5 sider med tekster',
     'SEO-struktur og strukturert data for Google og AI',
-    'Månedlig rapport med tall fra Google',
-    'Endringer i løpet av året',
+    'To runder med justeringer før lansering',
+    'Fast pris før vi starter',
     'Direkte kontakt med meg',
-    'Ingen bindingstid – 3 måneders oppsigelse',
+    'Du eier alt som er laget',
 ]
 
 PRICE_FACTORS = [
     ('Antall sider', 'Fra en enkel nettside med det viktigste til egne sider for hver tjeneste og hvert sted du vil bli funnet på.'),
     ('Lokal synlighet', 'Hvor mange steder og tjenester du konkurrerer om, og hvor mye arbeid som trengs med lokal SEO.'),
-    ('Endringer og oppfølging', 'Hvor ofte du trenger oppdateringer i løpet av året, og hvor raskt du vil ha svar.'),
+    ('Innhold og språk', 'Hvor mye innhold som må lages, og om nettsiden skal være på flere språk.'),
 ]
 
 SERVICES_FAQ = [
     ('Hvorfor står det «fra» foran prisen?',
-     'Fordi bedrifter trenger ulike ting. En frisør med fem behandlinger trenger en annen nettside enn en fysioterapeut med flere klinikker. Etter en gratis vurdering får du en fast pris som ikke endrer seg underveis.'),
+     'Fordi bedrifter trenger ulike ting. En frisør med fem behandlinger trenger en annen nettside enn en fysioterapeut med flere klinikker. Etter en gratis vurdering får du en fast pris som ikke endrer seg underveis. Fra-prisen gjelder inntil 5 sider.'),
     ('Hva koster nettsiden over tre år?',
-     'Fra 45&nbsp;630 kr eks. mva: oppstart fra 9&nbsp;990 kr pluss 36 måneder à 990 kr. Det tilsvarer rundt 1&nbsp;270 kr i måneden. Endelig pris får du etter en gratis vurdering.'),
-    ('Er det bindingstid?', 'Nei. Det er ingen bindingstid, men tre måneders oppsigelsestid.'),
+     f'Fra {nok(THREE_YEARS)}: nettside fra {nok(PRICE_SITE)} pluss hosting i tre år à {nok(PRICE_HOSTING)}. Med serviceavtale hele perioden blir det fra {nok(THREE_YEARS_SERVICE)}.'),
+    ('Når betaler jeg?', WHEN_TO_PAY),
+    ('Er det bindingstid?', NO_LOCK_IN),
     ('Hva skjer hvis jeg sier opp?',
-     'Oppsigelsestiden er tre måneder, regnet fra den 1. i måneden etter at du sier opp. Du får med deg alt som er laget til nettsiden din: filene, tekstene og bildene. Det er det oppstartsprisen dekker – arbeidet med å lage nettsiden er betalt, og resultatet er ditt.'),
-    ('Hva er inkludert i månedsprisen?',
-     'Hosting, SSL, teknisk drift, backup, grunnleggende sikkerhet, månedlig rapport og endringer etter det vi blir enige om.'),
+     'Nettsiden er din uansett. Du får med deg filene, tekstene og bildene, og kan flytte nettsiden til en annen leverandør. Kontaktskjemaet må da settes opp på nytt.'),
+    ('Hva er med i serviceavtalen?',
+     f'30 minutter med endringer i måneden og en månedlig rapport med tall fra Google. Avtalen koster {nok(PRICE_SERVICE)} per måned og er valgfri. Hosting kommer i tillegg.'),
     ('Hva regnes som en endring?',
-     'Mindre innholdsoppdateringer som tekst, bilder, lenker, åpningstider og priser. Du sender en e-post, så ordner jeg det. Større endringer, som nye seksjoner eller funksjoner, prises separat.'),
+     f'Mindre innholdsoppdateringer som tekst, bilder, lenker, åpningstider og priser. Du sender en e-post, så ordner jeg det. Større endringer, som nye seksjoner eller funksjoner, prises separat. Uten serviceavtale koster endringer {nok(PRICE_HOURLY)} per time, minst 30 minutter.'),
     ('Hva står i den månedlige rapporten?',
-     'Tall fra Google om hvor mange som fant deg, hva de søkte etter og hvordan nettsiden utvikler seg – forklart uten teknisk språk.'),
+     'Tall fra Google om hvor mange som fant deg, hva de søkte etter og hvordan nettsiden utvikler seg – forklart uten teknisk språk. Rapporten er med i serviceavtalen.'),
     ('Kan jeg redigere nettsiden selv?',
-     'Nettsidene er håndkodet for fart og sikkerhet, uten tunge publiseringssystemer som må oppdateres. Derfor gjør jeg endringene for deg – det er inkludert i månedsprisen.'),
+     'Nettsidene er håndkodet for fart og sikkerhet, uten tunge publiseringssystemer som må oppdateres. Derfor gjør jeg endringene for deg – enten i serviceavtalen eller på timepris.'),
     ('Hvor lang tid tar det?',
      'Vanligvis 1–3 uker for en standard nettside, avhengig av innhold og avklaringer.'),
 ]
@@ -553,33 +586,36 @@ COMPARE = [
     ('Byggeverktøy', 'For eksempel Wix eller Squarespace',
      'Fast månedspris for verktøyet', 'Du selv: tekst, bilder, oppsett og synlighet i søk',
      'Du oppdaterer og forbedrer siden selv', False),
-    ('Engangssum', 'Frilanser eller byrå',
-     'Én større sum ved levering', 'Leverandøren',
-     'Hosting, drift og endringer kommer ofte i tillegg, gjerne med timepris', False),
-    ('Abonnement hos Sidemakeren', 'Fast pris, ingen bindingstid',
-     f'Oppstart fra {9990:,} kr + fra 990 kr i måneden'.replace(',', '&nbsp;'), 'Jeg, også tekstene – sammen med deg',
-     'Hosting, endringer og månedlig rapport er med. Sier du opp, får du med deg alt som er laget', True),
+    ('Abonnement', 'Leverandør med fast månedspris',
+     'Fast beløp hver måned, ofte med oppstart', 'Leverandøren',
+     'Hosting og endringer er ofte med, men du betaler så lenge avtalen varer', False),
+    ('Engangspris hos Sidemakeren', 'Fast pris før vi starter',
+     f'Fra {nok(PRICE_SITE)}, én gang', 'Jeg, også tekstene – sammen med deg',
+     'Du eier alt som er laget. Hosting, serviceavtale og endringer velger du selv', True),
 ]
 
-def nok(n):
-    return f'{n:,}'.replace(',', '&nbsp;') + '&nbsp;kr'
+# Tilbudene i JSON-LD (/tjenester/ og bransjesidene). Uten mva-felt: foretaket er ikke mva-registrert (se MVA_NOTE).
+OFFERS = [
+    {'@type': 'Offer', 'name': 'Nettside', 'priceCurrency': 'NOK',
+     'description': f'Fra {num(PRICE_SITE)} kr, betalt én gang. Inntil 5 sider med tekster og SEO-struktur. Fast pris før vi starter.',
+     'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': PRICE_SITE, 'priceCurrency': 'NOK'}},
+    {'@type': 'Offer', 'name': 'Hosting', 'priceCurrency': 'NOK',
+     'description': f'{num(PRICE_HOSTING)} kr per år. SSL og backup. Faktureres årlig og kan sies opp før neste periode.',
+     'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': PRICE_HOSTING, 'priceCurrency': 'NOK',
+                            'unitCode': 'ANN', 'unitText': 'per år'}},
+    {'@type': 'Offer', 'name': 'Serviceavtale', 'priceCurrency': 'NOK',
+     'description': f'Valgfri. {num(PRICE_SERVICE)} kr per måned: 30 minutter med endringer i måneden og en månedlig rapport med tall fra Google. Én måneds oppsigelse. Hosting kommer i tillegg.',
+     'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': PRICE_SERVICE, 'priceCurrency': 'NOK',
+                            'unitCode': 'MON', 'unitText': 'per måned'}},
+]
 
 def build_services():
     graph = [
-        {'@type': 'Service', '@id': SITE + '/tjenester/#nettside-abonnement', 'name': 'Nettside med fast månedspris',
+        {'@type': 'Service', '@id': SITE + '/tjenester/#nettside', 'name': 'Nettside til fast pris',
          'serviceType': 'Webdesign, nettsideutvikling og lokal SEO', 'provider': {'@id': BUSINESS_ID},
          'areaServed': BUSINESS['areaServed'],
-         'description': 'Skreddersydd nettside med fast månedspris: hosting, SSL, SEO-struktur, strukturert data, endringer og månedlig rapport. Ingen bindingstid. Endelig pris etter gratis vurdering.',
-         'offers': {
-             '@type': 'Offer', 'priceCurrency': 'NOK',
-             'description': 'Fra 990 kr per måned + oppstart fra 9 990 kr, eks. mva.',
-             'priceSpecification': [
-                 {'@type': 'UnitPriceSpecification', 'minPrice': 990, 'priceCurrency': 'NOK', 'unitCode': 'MON',
-                  'unitText': 'per måned', 'valueAddedTaxIncluded': False},
-                 {'@type': 'PriceSpecification', 'minPrice': 9990, 'priceCurrency': 'NOK', 'name': 'Oppstart',
-                  'valueAddedTaxIncluded': False},
-             ],
-         }},
+         'description': 'Skreddersydd nettside til fast pris, betalt én gang: inntil 5 sider med tekster, SEO-struktur og strukturert data. Hosting og serviceavtale velger du selv. Endelig pris etter gratis vurdering.',
+         'offers': OFFERS},
         faq_ld(SERVICES_FAQ),
         breadcrumb([('Forside', '/'), ('Tjenester og priser', '/tjenester/')]),
     ]
@@ -596,7 +632,7 @@ def build_services():
             </li>''' for t, sub, pay, who, after, hl in COMPARE)
     factors ='\n'.join(f'            <li class="card"><h3>{t}</h3><p>{d}</p></li>' for t, d in PRICE_FACTORS)
     page = head('Pris på nettside for bedrifter i Nord-Norge | Sidemakeren',
-                'Nettside med fast månedspris fra 990 kr eks. mva. Hosting, SSL, SEO, endringer og månedlig rapport er inkludert. Ingen bindingstid. For bedrifter i Nord-Norge.',
+                f'Nettside fra {num(PRICE_SITE)} kr, betalt én gang. Inntil 5 sider med tekster og SEO-struktur. Hosting og serviceavtale velger du selv. For bedrifter i Nord-Norge.',
                 '/tjenester/', graph)
     page += header('tjenester')
     page += f'''
@@ -604,11 +640,11 @@ def build_services():
       <section class="page-hero">
         <div class="container">
           <p class="eyebrow">Tjenester og priser</p>
-          <h1>Nettside med fast månedspris</h1>
-          <p class="lead">Du betaler for en nettside som jobber for deg – ikke bare for at den finnes. Hosting, sikkerhet, synlighet i søk og en rapport hver måned er alltid med.</p>
+          <h1>Nettside til fast pris – betal én gang</h1>
+          <p class="lead">Du får en ferdig nettside med tekster og SEO-struktur, til en pris vi avtaler før vi starter. Hosting og hjelp etterpå velger du selv.</p>
           <ul class="trust-list">
-            <li>Ingen bindingstid</li>
-            <li>3 måneders oppsigelse</li>
+            <li>Ingen fast månedspris</li>
+            <li>Fast pris før vi starter</li>
             <li>Ferdig på 1–3 uker</li>
           </ul>
         </div>
@@ -618,8 +654,19 @@ def build_services():
         <div class="container golden golden--top">
           <div class="card price-block">
             <h2 class="eyebrow" id="pris">Pris</h2>
-            <p class="price"><strong>Fra {nok(990)} <span>/ mnd</span></strong><span>+ oppstart fra {nok(9990)} · eks. mva</span></p>
-            <p>Endelig pris får du etter en gratis vurdering – før du forplikter deg til noe. Prisen er fast og endrer seg ikke underveis.</p>
+            <p class="price"><strong>Fra {nok(PRICE_SITE)}</strong><span>én gang · inntil 5 sider med tekster og SEO-struktur</span></p>
+            <p>Du betaler halvparten når vi starter, og resten ved lansering. Når alt er betalt, eier du alt som er laget.</p>
+            <dl class="facts">
+              <div><dt>Hosting</dt><dd>{nok(PRICE_HOSTING)} per år</dd></div>
+              <div><dt>Serviceavtale</dt><dd>{nok(PRICE_SERVICE)} per måned</dd></div>
+              <div><dt>Endringer uten avtale</dt><dd>{nok(PRICE_HOURLY)} per time</dd></div>
+              <div><dt>Domene</dt><dd>Betaler du selv</dd></div>
+            </dl>
+            <p class="note"><strong>Hosting:</strong> SSL og backup. Faktureres årlig og kan sies opp før neste periode. Du kan også bruke egen leverandør – da må kontaktskjemaet settes opp på nytt.</p>
+            <p class="note"><strong>Serviceavtale (valgfri):</strong> 30 minutter med endringer i måneden og en månedlig rapport med tall fra Google. Én måneds oppsigelse. Hosting kommer i tillegg.</p>
+            <p class="note"><strong>Endringer uten avtale:</strong> minst 30 minutter.</p>
+            <p class="note">{MVA_NOTE}</p>
+            <p>Endelig pris får du etter en gratis vurdering – før du forplikter deg til noe.</p>
             <div class="button-row">
               <a class="button button--primary" href="/kontakt/">Be om gratis vurdering</a>
             </div>
@@ -649,31 +696,31 @@ def build_services():
           <div class="section-head">
             <p class="eyebrow">Sammenlign</p>
             <h2 id="sammenlign">Se på totalprisen over tid</h2>
-            <p class="lead">Nettsider selges på tre måter: som et verktøy du betaler for og bygger i selv, som en engangssum, eller som abonnement der leverandøren gjør jobben. Den eneste rettferdige sammenligningen er hva du betaler over tid – og hva du får for det.</p>
+            <p class="lead">Nettsider selges på tre måter: som et verktøy du bygger i selv, som et abonnement eller til en engangspris. Se på hva du betaler over tid – og hva du sitter igjen med.</p>
           </div>
           <ul class="grid grid--3 compare">
 {compare}
           </ul>
           <div class="golden golden--top compare__bottom">
             <div class="stack">
-              <h3>Sammenligner du med et engangstilbud?</h3>
-              <p>Legg til det som kommer i tillegg de neste tre årene: hosting, sikkerhetsoppdateringer, endringer og eventuell rapportering. Spør om dette før du bestemmer deg:</p>
+              <h3>Sammenligner du med et abonnement?</h3>
+              <p>Regn ut hva du betaler over tre år, ikke bare per måned. Spør om dette før du bestemmer deg:</p>
               <ul class="check-list">
-                <li>Hva koster en endring etter lansering?</li>
-                <li>Er hosting, SSL og sikkerhetsoppdateringer med i prisen?</li>
-                <li>Får du tall som viser om nettsiden gir kunder?</li>
+                <li>Hva koster det totalt over tre år?</li>
                 <li>Er det bindingstid, og hvor lang er oppsigelsestiden?</li>
-                <li>Hva får du med deg hvis du sier opp – filene, tekstene og bildene?</li>
+                <li>Eier du filene, tekstene og bildene?</li>
+                <li>Hva skjer med nettsiden hvis du sier opp?</li>
+                <li>Hvor mange endringer er med, og hva koster resten?</li>
               </ul>
             </div>
             <div class="stack">
               <h3>Sidemakeren over tre år</h3>
               <dl class="calc">
-                <div><dt>Oppstart</dt><dd>fra {nok(9990)}</dd></div>
-                <div><dt>36 måneder × {nok(990)}</dt><dd>fra {nok(35640)}</dd></div>
-                <div><dt>Totalt over tre år</dt><dd>fra {nok(45630)}</dd></div>
+                <div><dt>Nettside</dt><dd>fra {nok(PRICE_SITE)}</dd></div>
+                <div><dt>Hosting 3 × {nok(PRICE_HOSTING)}</dt><dd>{nok(3 * PRICE_HOSTING)}</dd></div>
+                <div><dt>Totalt over tre år</dt><dd>fra {nok(THREE_YEARS)}</dd></div>
               </dl>
-              <p class="note">Eks. mva. Det tilsvarer rundt {nok(1270)} i måneden. Hosting, endringer og månedlig rapport er med i hele perioden.</p>
+              <p class="note">Med serviceavtale i alle 36 månedene blir det fra {nok(THREE_YEARS_SERVICE)}.</p>
             </div>
           </div>
         </div>
@@ -684,7 +731,7 @@ def build_services():
           <div class="section-head">
             <p class="eyebrow">Mer enn en nettside</p>
             <h2 id="tillegg">Tilleggsløsninger</h2>
-            <p class="lead">Fra {nok(19900)} eks. mva. Prisen avhenger av omfang, og hver løsning vurderes for seg.</p>
+            <p class="lead">Fra {nok(PRICE_ADDON)}. Prisen avhenger av omfang, og hver løsning vurderes for seg.</p>
           </div>
           <ul class="grid grid--3">
             <li class="card"><h3>Booking og integrasjoner</h3><p>Kobling mot bookingsystemer som Timma eller andre løsninger, der systemet åpner for det.</p></li>
@@ -795,8 +842,8 @@ def build_about():
           <ul class="grid grid--2">
             <li class="card"><h3>Tydelig kommunikasjon</h3><p>Du får klare svar uten teknisk språk. Jeg forklarer hva vi gjør, hvorfor vi gjør det og hva du får igjen for investeringen.</p></li>
             <li class="card"><h3>Strukturert prosess</h3><p>Du vet alltid hva som er neste steg. Fast flyt fra plan til levering, slik at prosjektet ikke drar ut.</p></li>
-            <li class="card"><h3>Ærlige tall</h3><p>Du får en rapport hver måned. Jeg lover aldri førsteplass på Google – jeg viser deg hva som faktisk skjer.</p></li>
-            <li class="card"><h3>Oppfølging etter lansering</h3><p>Du står ikke alene. Endringer, spørsmål og små forbedringer er en del av avtalen.</p></li>
+            <li class="card"><h3>Ærlige tall</h3><p>Jeg lover aldri førsteplass på Google. Med serviceavtale får du en månedlig rapport som viser hva som faktisk skjer.</p></li>
+            <li class="card"><h3>Oppfølging etter lansering</h3><p>Du står ikke alene. Vil du ha hjelp videre, velger du en serviceavtale eller betaler for endringer når du trenger dem.</p></li>
           </ul>
         </div>
       </section>
@@ -1008,7 +1055,7 @@ INDUSTRY_PAGES = [
     {
         'slug': 'bygg', 'name': 'Bygg og håndverk',
         'title': 'Nettside for byggefirma og håndverkere | Sidemakeren',
-        'desc': 'Nettside for byggefirma, tømrere og håndverkere i Nord-Norge. Vis prosjektene dine og få forespørsler fra ditt eget område. Fra 990 kr/mnd.',
+        'desc': f'Nettside for byggefirma, tømrere og håndverkere i Nord-Norge. Vis prosjektene dine og få forespørsler fra ditt eget område. {FROM_PRICE_META}',
         'h1': 'Nettside for byggefirma og håndverkere',
         'card': 'Vis prosjektene dine og få forespørsler fra folk i ditt eget område.',
         'lead': 'Folk som skal pusse opp, bygge på eller skifte tak, sjekker hvem som har gjort lignende jobber i nærheten før de tar kontakt. En nettside med prosjekter, tydelige tjenester og en enkel vei til befaring gjør det lett å velge deg.',
@@ -1029,7 +1076,7 @@ INDUSTRY_PAGES = [
         'price': 'For et byggefirma passer det ofte med flere undersider – én per tjeneste og et prosjektgalleri – og da havner prisen over fra-prisen.',
         'projects': ['tm-nord-bygg', 'evenes-bygg'],
         'faq': [
-            ('Hvor mange prosjekter bør jeg vise?', 'Start med fire til seks av de beste, med gode bilder og en kort tekst om hva som ble gjort og hvor. Det er bedre med få gode enn mange uten beskrivelse. Nye prosjekter legger jeg inn som en del av endringene i abonnementet.'),
+            ('Hvor mange prosjekter bør jeg vise?', 'Start med fire til seks av de beste, med gode bilder og en kort tekst om hva som ble gjort og hvor. Det er bedre med få gode enn mange uten beskrivelse. Nye prosjekter kan jeg legge inn for deg, enten i serviceavtalen eller på timepris.'),
             ('Kan nettsiden erstatte anbudsportalene?', 'Ikke over natten. Men jo flere som finner deg direkte på Google, i kartet og i AI-assistenter, jo mindre er du avhengig av å betale for forespørsler. Mange bruker begge deler i en periode.'),
             ('Jeg har ikke gode bilder. Hva gjør jeg?', 'Mobilbilder holder lenge, så lenge de er skarpe og tatt i dagslys. Ta bilder før, under og etter hver jobb – det blir gull for nettsiden senere.'),
             ('Trenger jeg en egen side for hver kommune?', 'Nei. Sider som bare bytter ut stedsnavnet, gir lite og kan skade. Det som virker, er prosjekter med sted, en tydelig oversikt over hvor dere jobber, og en Google-bedriftsprofil med riktig område.'),
@@ -1038,7 +1085,7 @@ INDUSTRY_PAGES = [
     {
         'slug': 'renhold', 'name': 'Renhold',
         'title': 'Nettside for renholdsfirma i Nord-Norge | Sidemakeren',
-        'desc': 'Nettside for renholdsfirma: priskalkulator, egne sider for flyttevask og hyttevask, og godkjenningen fra Arbeidstilsynet synlig for kundene. Fra 990 kr/mnd.',
+        'desc': f'Nettside for renholdsfirma: priskalkulator, egne sider for flyttevask og hyttevask, og godkjenningen fra Arbeidstilsynet synlig for kundene. {FROM_PRICE_META}',
         'h1': 'Nettside for renholdsfirma',
         'card': 'Pris med en gang, egne sider per tjeneste og godkjenningen synlig.',
         'lead': 'Den som trenger flyttevask, vil vite pris og når dere kan komme – helst med en gang. En nettside som svarer på det, får forespørselen før kunden ringer neste firma.',
@@ -1056,7 +1103,7 @@ INDUSTRY_PAGES = [
             ('Anmeldelser', 'Google-anmeldelser betyr mye når kunden skal slippe noen inn i hjemmet sitt.'),
         ],
         'local': 'Søk som «flyttevask Narvik» eller «vaskehjelp Harstad» har både sted og tjeneste i seg. Nettsiden må derfor ha egne tjenestesider, nevne stedene dere jobber, og henge sammen med Google-bedriftsprofilen. Strukturert data om tjenester, område og priser gjør det lettere for Google og AI-assistenter å anbefale dere.',
-        'price': 'Priskalkulator er en tilleggsløsning fra 19&nbsp;900&nbsp;kr eks. mva.',
+        'price': f'Priskalkulator er en tilleggsløsning fra {nok(PRICE_ADDON)}.',
         'projects': ['sirdal-renhold'],
         'faq': [
             ('Hvordan fungerer en priskalkulator?', 'Kunden velger tjeneste, skriver inn antall kvadratmeter og eventuelle tillegg, og ser en foreløpig pris. Deretter sender de forespørselen med alle opplysningene ferdig utfylt. Du bekrefter endelig pris.'),
@@ -1068,7 +1115,7 @@ INDUSTRY_PAGES = [
     {
         'slug': 'bilverksted', 'name': 'Bilverksted',
         'title': 'Nettside for bilverksted i Nord-Norge | Sidemakeren',
-        'desc': 'Nettside for bilverksted: priser, timebestilling, dekkskift i sesongen og godkjenningen fra Statens vegvesen synlig for kundene. Fra 990 kr/mnd.',
+        'desc': f'Nettside for bilverksted: priser, timebestilling, dekkskift i sesongen og godkjenningen fra Statens vegvesen synlig for kundene. {FROM_PRICE_META}',
         'h1': 'Nettside for bilverksted',
         'card': 'Priser, timebestilling og sesongtilbud – det kundene leter etter.',
         'lead': 'De fleste bileiere vet hva de trenger: EU-kontroll, service eller dekkskift. Det de lurer på, er pris og ledig tid. Verkstedet som viser begge deler på nettsiden, får ofte jobben.',
@@ -1086,7 +1133,7 @@ INDUSTRY_PAGES = [
             ('Anmeldelser', 'Lenke til Google-omtaler, og svar på dem. Det viser at dere bryr dere.'),
         ],
         'local': 'For verksteder er kartet i Google ofte like viktig som de vanlige søkeresultatene. Nettsiden og Google-bedriftsprofilen må fortelle det samme: navn, adresse, telefon, åpningstider og tjenester. I strukturert data merker jeg verkstedet som AutoRepair, slik at Google og AI-assistenter forstår hva dere er.',
-        'price': 'Et enkelt bestillingsskjema er med i nettsiden. Kobling mot bookingsystem er en tilleggsløsning fra 19&nbsp;900&nbsp;kr eks. mva.',
+        'price': f'Et enkelt bestillingsskjema er med i nettsiden. Kobling mot bookingsystem er en tilleggsløsning fra {nok(PRICE_ADDON)}.',
         'projects': [],
         'faq': [
             ('Bør vi vise priser på EU-kontroll og service?', 'Ja, i hvert fall fra-priser. Kunden trenger et holdepunkt for å velge, og priser på nettsiden gir færre telefoner med de samme spørsmålene.'),
@@ -1098,7 +1145,7 @@ INDUSTRY_PAGES = [
     {
         'slug': 'hytteutleie', 'name': 'Hytteutleie og rorbuer',
         'title': 'Nettside for hytteutleie og rorbuer | Sidemakeren',
-        'desc': 'Nettside for hytteutleie og rorbuer: flere direkte bestillinger, kalender koblet til Airbnb og Booking.com, og engelsk versjon. Fra 990 kr/mnd.',
+        'desc': f'Nettside for hytteutleie og rorbuer: flere direkte bestillinger, kalender koblet til Airbnb og Booking.com, og engelsk versjon. {FROM_PRICE_META}',
         'h1': 'Nettside for hytteutleie og rorbuer',
         'card': 'Flere direkte bestillinger og mindre avhengighet av bookingportaler.',
         'lead': 'Bookingportalene gir synlighet, men tar provisjon av hver bestilling. En egen nettside gjør at gjester som allerede kjenner deg – eller finner deg på Google – kan bestille direkte.',
@@ -1116,7 +1163,7 @@ INDUSTRY_PAGES = [
             ('Anmeldelser', 'Vis hva tidligere gjester sier, gjerne med lenke til anmeldelsene på portalene eller på Google.'),
         ],
         'local': 'Når en turist spør Google eller en AI-assistent om hvor de bør bo, bygger svaret på nettsider som tydelig forteller hva som tilbys, hvor det ligger og hvem det passer for – helst på både norsk og engelsk. Strukturert data (LodgingBusiness i schema.org) gjør det lettere for Google og AI å forstå at du driver overnatting.',
-        'price': 'En engelsk versjon gir flere undersider. Kobling mot bookingsystem med betaling er en tilleggsløsning fra 19&nbsp;900&nbsp;kr eks. mva.',
+        'price': f'En engelsk versjon gir flere undersider. Kobling mot bookingsystem med betaling er en tilleggsløsning fra {nok(PRICE_ADDON)}.',
         'projects': [],
         'faq': [
             ('Må jeg slutte å bruke Airbnb og Booking.com?', 'Nei. Portalene er gode for å bli funnet av nye gjester. Målet med nettsiden er at en større del av bestillingene – særlig fra gjester som kommer tilbake – går direkte.'),
@@ -1136,16 +1183,7 @@ def breadcrumbs_html(items):
             parts.append(f'<li aria-current="page">{name}</li>')
     return '<nav class="breadcrumbs" aria-label="Brødsmuler"><ol>' + ''.join(parts) + '</ol></nav>'
 
-FROM_PRICE_OFFER = {
-    '@type': 'Offer', 'priceCurrency': 'NOK',
-    'description': 'Fra 990 kr per måned + oppstart fra 9 990 kr, eks. mva.',
-    'priceSpecification': [
-        {'@type': 'UnitPriceSpecification', 'minPrice': 990, 'priceCurrency': 'NOK', 'unitCode': 'MON',
-         'unitText': 'per måned', 'valueAddedTaxIncluded': False},
-        {'@type': 'PriceSpecification', 'minPrice': 9990, 'priceCurrency': 'NOK', 'name': 'Oppstart',
-         'valueAddedTaxIncluded': False},
-    ],
-}
+FROM_PRICE_OFFER = OFFERS  # samme tilbud som på /tjenester/
 
 def build_industry(d):
     path = f"/bransjer/{d['slug']}/"
@@ -1239,8 +1277,9 @@ def build_industry(d):
         <div class="container golden golden--reverse golden--top">
           <div class="card price-block">
             <h2 class="eyebrow" id="pris">Pris</h2>
-            <p class="price"><strong>Fra {nok(990)} <span>/ mnd</span></strong><span>+ oppstart fra {nok(9990)} · eks. mva</span></p>
+            <p class="price"><strong>Fra {nok(PRICE_SITE)}</strong><span>én gang · hosting {nok(PRICE_HOSTING)} per år</span></p>
             <p>{d['price']} Du får en fast pris etter en gratis vurdering.</p>
+            <p class="note">{MVA_NOTE}</p>
             <p><a class="text-link" href="/tjenester/">Se hva som påvirker prisen</a></p>
           </div>
           <div class="stack">
@@ -1335,7 +1374,7 @@ ARTICLES = [
         'lead': 'Stadig flere spør ChatGPT, Perplexity eller Google om hvem de bør ringe. Her er hvor svarene kommer fra – og sju grep som gjør det lettere for AI-assistentene å finne og anbefale bedriften din.',
         'card': 'Hvor AI-assistentene henter lokale anbefalinger fra, sju grep som virker, og hva du kan hoppe over.',
         'published': '2026-12-01',
-        'modified': '2026-12-01',
+        'modified': '2026-12-17',
         'about': ['Synlighet i AI-assistenter', 'Lokal SEO', 'ChatGPT', 'Google-bedriftsprofil'],
         'short': 'AI-assistentene, også kalt KI-assistenter, bygger lokale anbefalinger på de samme kildene som søkemotorene: nettsiden din, Google-bedriftsprofilen, kataloger og anmeldelser. Det finnes ingen egen «AI-knapp». Det som virker, er å være indeksert i både Google og Bing, ha like opplysninger overalt og svare tydelig på det kundene lurer på. Ingen kan garantere at du blir anbefalt, men du kan gjøre det mye lettere.',
         'sections': [
@@ -1389,11 +1428,11 @@ ARTICLES = [
             ('sjekk', 'Slik sjekker du hvordan du står', '''
           <p>Still de samme spørsmålene til ChatGPT, Perplexity og Gemini én gang i måneden, for eksempel «hvem lager [tjenesten din] i [stedet ditt]?». Noter hvem som blir nevnt, og se hvilke kilder assistentene viser til. Er det kataloger, anmeldelsessider eller konkurrentenes nettsider? Der ser du hvor du bør være til stede.</p>
           <p>Svarene varierer fra gang til gang. Se derfor etter utviklingen over flere måneder, ikke på enkeltsvar.</p>
-          <p>I nettsidene fra Sidemakeren er SEO-struktur og strukturerte data for Google og AI alltid med, og du får en månedlig rapport med tall fra Google. <a href="/tjenester/">Se hva som er inkludert</a>.</p>'''),
+          <p>I nettsidene fra Sidemakeren er SEO-struktur og strukturerte data for Google og AI alltid med. Med serviceavtale får du også en månedlig rapport med tall fra Google. <a href="/tjenester/">Se hva som er inkludert</a>.</p>'''),
         ],
         'faq': [
             ('Kan noen garantere at ChatGPT anbefaler bedriften min?',
-             'Nei. Svarene lages på nytt hver gang og varierer. Det du kan gjøre, er å sørge for at kildene om bedriften din er riktige, oppdaterte og lette å finne. Derfor lover jeg ingen plasseringer, men viser deg tallene hver måned.'),
+             'Nei. Svarene lages på nytt hver gang og varierer. Det du kan gjøre, er å sørge for at kildene om bedriften din er riktige, oppdaterte og lette å finne. Derfor lover jeg ingen plasseringer.'),
             ('Trenger jeg en egen fil eller kode for AI?',
              'Nei. Google skriver at det ikke trengs nye filer eller spesielle strukturerte data for AI-svarene i søket. God søkemotoroptimalisering og riktige opplysninger er det som teller.'),
             ('Hvor lang tid tar det før det virker?',
@@ -1423,7 +1462,7 @@ ARTICLES = [
         'lead': 'Profilen avgjør om du dukker opp i kartet når noen søker etter tjenesten din i nærheten. Her er oppsettet steg for steg, etter Googles egne regler – og feilene som oftest koster synlighet.',
         'card': 'Navn, kategori, område, verifisering og anmeldelser – steg for steg, etter Googles egne regler.',
         'published': '2026-12-01',
-        'modified': '2026-12-01',
+        'modified': '2026-12-17',
         'about': ['Google-bedriftsprofil', 'Lokal SEO', 'Google Maps', 'Anmeldelser'],
         'short': 'Bruk det samme navnet som på skiltet og fakturaene, velg én presis hovedkategori, og skjul adressen hvis kundene ikke kommer til deg. Verifiser profilen, fyll ut tjenester, åpningstider, beskrivelse og bilder, og be fornøyde kunder om anmeldelser via lenke eller QR-kode. Profilen er gratis, og Google skriver at det ikke går an å betale seg til bedre plassering i de lokale treffene.',
         'sections': [
@@ -1475,7 +1514,7 @@ ARTICLES = [
           </ul>'''),
             ('tall', 'Følg med på tallene', '''
           <p>I ytelsesrapporten (Performance) i profilen ser du blant annet hvilke søk folk brukte for å finne deg, og hvor mange som ringte, ba om veibeskrivelse eller klikket seg inn på nettsiden. Søkeordene oppdateres i starten av hver måned. Merk at samtalene bare teller dem som trykket på ringeknappen i profilen.</p>
-          <p>Se tallene sammen med Search Console for nettsiden, så ser du hele bildet: hvor mange som fant deg, og hva de gjorde etterpå. Hos Sidemakeren får du en <a href="/tjenester/">månedlig rapport med tall fra Google</a>.</p>'''),
+          <p>Se tallene sammen med Search Console for nettsiden, så ser du hele bildet: hvor mange som fant deg, og hva de gjorde etterpå. Har du serviceavtale hos Sidemakeren, får du en <a href="/tjenester/">månedlig rapport med tall fra Google</a>.</p>'''),
         ],
         'faq': [
             ('Koster Google-bedriftsprofilen noe?',
