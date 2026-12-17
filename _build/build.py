@@ -27,7 +27,7 @@ THREE_YEARS_SERVICE = THREE_YEARS + 36 * PRICE_SERVICE  # 33 010
 CUSTOMERS_NEEDED = -(-FIRST_YEAR // CUSTOMER_VALUE)     # rundet opp: 4
 
 # Mva-setningen står bare her. Blir foretaket mva-registrert, endrer du den her (og i llms.txt).
-MVA_NOTE = 'Foretaket er ikke mva-registrert i dag, så mva kommer ikke i tillegg.'
+MVA_NOTE = 'Prisene er uten mva.'
 
 # Svar som står likt på forsiden og /tjenester/.
 NO_LOCK_IN = ('Nei. Nettsiden betaler du én gang. Hosting faktureres for ett år om gangen og kan sies opp før neste periode. '
