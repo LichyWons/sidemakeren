@@ -17,7 +17,7 @@ Nie edytuj plików HTML ręcznie – następne budowanie je nadpisze. `assets/`,
 ```text
 /
 ├── index.html              Forside
-├── tjenester/index.html    Fra-pris, sammenligning over tre år, oppsigelse (Service + FAQPage)
+├── tjenester/index.html    Fra-pris, hosting og serviceavtale, sammenligning over tre år (Service + FAQPage)
 ├── bransjer/               Oversikt + bygg, renhold, bilverksted, hytteutleie
 ├── artikler/               Oversikt + artikler (Article + FAQPage, kilder)
 ├── prosjekter/index.html   Kundeprosjekter og eksempelsider
@@ -51,7 +51,7 @@ python3 -m http.server 8000
 ## Gdzie co zmieniać
 
 - **Teksty**: w `_build/build.py` (stałe na górze: telefon, e-mail, nr org.; listy `HOME_FAQ`, `SERVICES_FAQ`, `INDUSTRY_PAGES`, `ARTICLES`, `COMPARE`). Nagłówek i stopka są wspólne dla wszystkich stron.
-- **Ceny**: na stronie są tylko ceny „od” (990 kr/mies. + start od 9 990 kr, eks. mva). Zmieniasz je w `_build/build.py` (blok „Pris”, `FROM_PRICE_OFFER`, rachunek na 3 lata, FAQ) oraz w `llms.txt`.
+- **Ceny**: model jednorazowy, bez abonamentu. Strona od 10 000 kr (płatne raz, do 5 podstron), hosting 1 790 kr/rok, serviceavtale 490 kr/mies. (opcjonalna), zmiany bez umowy 850 kr/godz. (min. 30 minut), tilleggsløsninger od 19 900 kr. Bez „eks. mva”: zdanie o mva jest w jednej stałej `MVA_NOTE`. Wszystkie kwoty są w stałych `PRICE_*` na górze `_build/build.py` (sumy na pierwszy rok i na 3 lata liczą się same), oferty w JSON-LD w `OFFERS`. Po zmianie cen popraw też `llms.txt`.
 - **Kolory, odstępy, typografia**: zmienne na początku `assets/css/styles.css`. Akcent z logo: `#4A6B4F` (tekst w ciemnym motywie `#8FB894`).
 - **Fonty**: nagłówki, ceny i pytania FAQ w Outfit (ten sam krój co w logo), tekst ciągły w Inter/fontach systemowych. Outfit jest hostowany na własnej domenie (bez Google Fonts) i wczytywany z wyprzedzeniem (`preload`). `Outfit Fallback` w CSS ma dopasowane wymiary, żeby nagłówki nie przeskakiwały przy ładowaniu.
 - **Logo**: w nagłówku i stopce jest wklejone jako SVG (znak S + napis zamieniony na ścieżki, więc nie trzeba ładować fontu). S i kropka mają kolor akcentu (#4A6B4F, w ciemnym motywie #8FB894), ustawiany w CSS przez `.brand__s` i `.brand__dot`. Pliki do użytku poza stroną (Google Business Profile, faktury, LinkedIn): `assets/images/sidemakeren-logo.svg` (zielone S), `sidemakeren-logo-hvit.svg` (na ciemne tło), `sidemakeren-logo-svart-s.svg` (czarne S, gdy kolor nie wchodzi w grę, np. pieczątka).

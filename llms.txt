@@ -1,6 +1,6 @@
 # Sidemakeren
 
-> Sidemakeren lager nettsider som blir funnet på Google og i AI, for bedrifter i Nord-Norge. Nettsidene leveres med fast månedspris som inkluderer hosting, SSL, lokal SEO, strukturert data, endringer og en månedlig rapport. Ingen bindingstid, tre måneders oppsigelse.
+> Sidemakeren lager nettsider som blir funnet på Google og i AI, for bedrifter i Nord-Norge. Nettsiden har fast pris og betales én gang, med tekster, lokal SEO og strukturert data. Kunden eier alt som er laget, og velger selv om de vil ha hosting, serviceavtale eller endringer på timepris. Ingen fast månedspris.
 
 - Drives av: Krzysztof Bytniewski, Bogen i Ofoten (Nordland)
 - Område: Narvik, Harstad, Evenes og resten av Ofoten, samt hele Nord-Norge (Lofoten, Vesterålen, Bodø, Tromsø, Nordland, Troms og Finnmark)
@@ -10,12 +10,17 @@
 
 ## Pris
 
-- Fra 990 kr per måned + oppstart fra 9 990 kr, eks. mva.
-- Over tre år: fra 45 630 kr eks. mva (oppstart + 36 måneder), rundt 1 270 kr i måneden i snitt.
-- Oppsigelse: ingen bindingstid, tre måneders oppsigelsestid regnet fra den 1. i måneden etter oppsigelsen. Kunden får med seg alt som er laget (filer, tekster og bilder) – det er det oppstartsprisen dekker.
-- Endelig, fast pris etter en gratis vurdering. Prisen avhenger av antall sider, lokal synlighet (hvor mange steder og tjenester) og behov for endringer og oppfølging.
-- Alltid inkludert: skreddersydd nettside, hosting, SSL, backup, SEO-struktur, strukturert data, månedlig rapport, endringer og direkte kontakt.
-- Tilleggsløsninger (booking og integrasjoner, priskalkulator, ny front på eksisterende side): fra 19 900 kr eks. mva.
+- Nettside: fra 10 000 kr, betalt én gang. Inntil 5 sider, med tekster og SEO-struktur. Fast pris før vi starter, etter en gratis vurdering. To runder med justeringer før lansering.
+- Betaling: halvparten når arbeidet starter, resten ved lansering. Når alt er betalt, eier kunden alt som er laget (filer, tekster og bilder).
+- Hosting: 1 790 kr per år, med SSL og backup. Faktureres årlig og kan sies opp før neste periode. Kunden kan også bruke egen leverandør; da må kontaktskjemaet settes opp på nytt.
+- Serviceavtale (valgfri): 490 kr per måned. 30 minutter med endringer i måneden og en månedlig rapport med tall fra Google. Én måneds oppsigelse. Hosting kommer i tillegg.
+- Endringer uten avtale: 850 kr per time, minst 30 minutter.
+- Domene: betales av kunden.
+- Over tre år: fra 15 370 kr (nettside og hosting i tre år). Med serviceavtale hele perioden: fra 33 010 kr.
+- Prisen avhenger av antall sider, lokal synlighet (hvor mange steder og tjenester) og innhold og språk.
+- Alltid med i nettsiden: skreddersydd nettside, inntil 5 sider med tekster, SEO-struktur og strukturert data, to runder med justeringer, fast pris og direkte kontakt.
+- Tilleggsløsninger (booking og integrasjoner, priskalkulator, ny front på eksisterende side): fra 19 900 kr.
+- Mva: Foretaket er ikke mva-registrert i dag, så mva kommer ikke i tillegg.
 
 ## Sider
 
