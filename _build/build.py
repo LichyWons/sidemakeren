@@ -305,6 +305,14 @@ PROJECTS = [
         'points': ['Priskalkulator per kvadratmeter', 'Egne sider for hyttevask og flyttevask', 'Egen side for bedrifter og hytteutleiere'],
     },
     {
+        # Eget merke under NORDTech – merkes som eget prosjekt, ikke kundeprosjekt.
+        'slug': 'huskaren', 'name': 'Huskaren', 'tag': 'Eget prosjekt', 'client': False,
+        'meta': 'Handyman · Harstad og Ofoten', 'url': 'https://huskaren.no/', 'link': 'Se huskaren.no',
+        'short': 'Nettside for min egen handyman-tjeneste, med tjenester, områder, priser og prisforespørsel med bilde.',
+        'long': 'Nettside for Huskaren, handyman-tjenesten jeg selv driver. Den viser hva kunden kan få hjelp med, hvor jeg tar oppdrag og hva det koster.',
+        'points': ['Oversikt over tjenester, områder og priser', 'Prisforespørsel med bildeopplasting', 'Telefon og SMS lett tilgjengelig'],
+    },
+    {
         # Polsk navn: Związek Polaków w Narwiku. På sidemakeren.no brukes norsk navn.
         # Når nettsiden er publisert: bytt url/link til foreningens domene.
         'slug': 'polsk-forening-narvik', 'name': 'Polsk forening i Narvik', 'tag': 'Lag og foreninger', 'client': True,
@@ -315,17 +323,10 @@ PROJECTS = [
     },
     {
         'slug': 'tm-nord-bygg', 'name': 'TM Nord Bygg', 'tag': 'Eksempelside', 'client': False,
-        'meta': 'Tak og snekkerarbeid · Nord-Norge', 'url': 'https://tmnordbygg.netlify.app/', 'link': 'Se eksempelsiden',
+        'meta': 'Tak og snekkerarbeid · Nord-Norge', 'url': 'https://tmnordbygg.netlify.app/', 'link': 'Se eksempelsiden', 'home': False,
         'short': 'Eksempelside for en byggebedrift innen tak- og snekkerarbeid.',
         'long': 'Eksempelside for en byggebedrift innen tak- og snekkerarbeid. Fokus på enkel navigasjon, prosjekter og anmeldelser som bygger tillit, og en tydelig «Be om tilbud»-knapp.',
         'points': ['Tjenester, prosjekter og anmeldelser', 'Tydelig vei til tilbud', 'Mobil først'],
-    },
-    {
-        'slug': 'evenes-bygg', 'name': 'Evenes Bygg', 'tag': 'Eksempelside', 'client': False,
-        'meta': 'Snekkerservice · Evenes', 'url': 'https://evenesbygg.netlify.app/', 'link': 'Se eksempelsiden', 'home': False,
-        'short': 'Eksempelside for en lokal snekkerbedrift i Evenes.',
-        'long': 'Eksempelside for en lokal snekkerbedrift i Evenes, med tjenester, anmeldelser og en enkel vei til kontakt.',
-        'points': ['Tjenester og anmeldelser', 'Lokal profil', 'Enkel kontakt'],
     },
 ]
 
@@ -764,7 +765,7 @@ def build_projects():
         breadcrumb([('Forside', '/'), ('Prosjekter', '/prosjekter/')]),
     ]
     page = head('Prosjekter – nettsider for lokale bedrifter | Sidemakeren',
-                'Se nettsider laget av Sidemakeren, blant annet for Sirdal Renhold AS og Polsk forening i Narvik, og eksempelsider for byggebransjen i Nord-Norge.',
+                'Se nettsider laget av Sidemakeren, blant annet for Sirdal Renhold AS, Huskaren og Polsk forening i Narvik, og en eksempelside for byggebransjen.',
                 '/prosjekter/', graph)
     page += header('prosjekter')
     cards = ''.join(project_card(p, large=True) for p in PROJECTS)
@@ -774,7 +775,7 @@ def build_projects():
         <div class="container">
           <p class="eyebrow">Prosjekter</p>
           <h1>Nettsider jeg har laget</h1>
-          <p class="lead">Et utvalg av kundeprosjekter og eksempelsider. Eksempelsidene er laget for å vise hvordan en lokal bedrift kan presenteres, og er merket slik.</p>
+          <p class="lead">Et utvalg av kundeprosjekter og egne prosjekter, og en eksempelside. Eksempelsiden er laget for å vise hvordan en lokal bedrift kan presenteres, og er merket slik.</p>
         </div>
       </section>
 
@@ -1074,7 +1075,7 @@ INDUSTRY_PAGES = [
         ],
         'local': 'Det som gir resultater, er kombinasjonen: en Google-bedriftsprofil med riktig kategori og område, en nettside med tjenestesider og prosjekter fra stedene dere jobber, og strukturert data som forteller Google og AI-assistenter at dere er et byggefirma (for eksempel GeneralContractor eller RoofingContractor i schema.org).',
         'price': 'For et byggefirma passer det ofte med flere undersider – én per tjeneste og et prosjektgalleri – og da havner prisen over fra-prisen.',
-        'projects': ['tm-nord-bygg', 'evenes-bygg'],
+        'projects': ['tm-nord-bygg'],
         'faq': [
             ('Hvor mange prosjekter bør jeg vise?', 'Start med fire til seks av de beste, med gode bilder og en kort tekst om hva som ble gjort og hvor. Det er bedre med få gode enn mange uten beskrivelse. Nye prosjekter kan jeg legge inn for deg, enten i serviceavtalen eller på timepris.'),
             ('Kan nettsiden erstatte anbudsportalene?', 'Ikke over natten. Men jo flere som finner deg direkte på Google, i kartet og i AI-assistenter, jo mindre er du avhengig av å betale for forespørsler. Mange bruker begge deler i en periode.'),
