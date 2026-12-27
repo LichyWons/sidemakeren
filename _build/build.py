@@ -1075,7 +1075,7 @@ INDUSTRY_PAGES = [
         ],
         'local': 'Det som gir resultater, er kombinasjonen: en Google-bedriftsprofil med riktig kategori og område, en nettside med tjenestesider og prosjekter fra stedene dere jobber, og strukturert data som forteller Google og AI-assistenter at dere er et byggefirma (for eksempel GeneralContractor eller RoofingContractor i schema.org).',
         'price': 'For et byggefirma passer det ofte med flere undersider – én per tjeneste og et prosjektgalleri – og da havner prisen over fra-prisen.',
-        'projects': ['tm-nord-bygg'],
+        'projects': ['huskaren', 'tm-nord-bygg'],
         'faq': [
             ('Hvor mange prosjekter bør jeg vise?', 'Start med fire til seks av de beste, med gode bilder og en kort tekst om hva som ble gjort og hvor. Det er bedre med få gode enn mange uten beskrivelse. Nye prosjekter kan jeg legge inn for deg, enten i serviceavtalen eller på timepris.'),
             ('Kan nettsiden erstatte anbudsportalene?', 'Ikke over natten. Men jo flere som finner deg direkte på Google, i kartet og i AI-assistenter, jo mindre er du avhengig av å betale for forespørsler. Mange bruker begge deler i en periode.'),
