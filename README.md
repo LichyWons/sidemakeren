@@ -59,7 +59,7 @@ python3 -m http.server 8000
 
 ## Przed publikacją
 
-1. Załóż skrzynkę `kontakt@sidemakeren.no` (albo zamień adres we wszystkich plikach).
+1. Załóż skrzynkę `hei@sidemakeren.no` (albo zamień adres we wszystkich plikach).
 2. Netlify → Site configuration → Domain management: dodaj `sidemakeren.no` jako domenę główną, a `nordtech.as` i `www.nordtech.as` jako aliasy. Dopiero wtedy działają przekierowania 301 z `netlify.toml`.
 3. Netlify → Forms: włącz wykrywanie formularzy i powiadomienia e-mail dla formularza `kontakt`.
 4. Sprawdź, czy nazwa prawna w stopce i w `personvern/index.html` (`NORDTech Krzysztof Bytniewski`, org.nr 937 309 295) zgadza się z wpisem w Brønnøysundregistrene.
