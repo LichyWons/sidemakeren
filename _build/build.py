@@ -314,12 +314,11 @@ PROJECTS = [
     },
     {
         # Polsk navn: Związek Polaków w Narwiku. På sidemakeren.no brukes norsk navn.
-        # Når nettsiden er publisert: bytt url/link til foreningens domene.
         'slug': 'polsk-forening-narvik', 'name': 'Polsk forening i Narvik', 'tag': 'Lag og foreninger', 'client': True,
-        'meta': 'Forening · Narvik', 'url': '/frivillig/', 'link': 'Les om gratis nettside for lag og foreninger',
-        'short': 'Gratis nettside for den polske foreningen i Narvik, med arrangementer, nyheter og innmelding. Under arbeid.',
-        'long': 'Nettside for den polske foreningen i Narvik, laget gratis som mitt bidrag til lokalsamfunnet. Foreningen samler polakker og alle som er interessert i polsk kultur, og tar vare på minnesteder knyttet til kampene om Narvik. Siden er på polsk og samler arrangementer, nyheter, bildegalleri og innmelding på ett sted. Nettsiden er under arbeid.',
-        'points': ['Kalender med arrangementer', 'Nyheter og bildegalleri', 'Innmelding og kontakt'],
+        'meta': 'Forening · Narvik', 'url': 'https://zwiazekpolakowwnarwiku.no/no/', 'link': 'Se foreningens nettside',
+        'short': 'Gratis nettside for den polske foreningen i Narvik, med arrangementer, nyheter og innmelding på norsk og polsk.',
+        'long': 'Nettside for den polske foreningen i Narvik, laget gratis som mitt bidrag til lokalsamfunnet. Foreningen samler polakker og alle som er interessert i polsk kultur, og tar vare på minnesteder knyttet til kampene om Narvik. Siden er på norsk og polsk og samler arrangementer, nyheter og innmelding på ett sted.',
+        'points': ['Norsk og polsk versjon', 'Nyheter og kalender med arrangementer', 'Innmelding og kontakt'],
     },
     {
         'slug': 'tm-nord-bygg', 'name': 'TM Nord Bygg', 'tag': 'Eksempelside', 'client': False,
@@ -1782,7 +1781,7 @@ def build_frivillig():
           <div class="stack">
             <p class="eyebrow">Første prosjekt</p>
             <h2 id="forste">Polsk forening i Narvik</h2>
-            <p>Den polske foreningen i Narvik er den første som får nettside gjennom ordningen. Foreningen samler polakker og alle som er interessert i polsk kultur, og tar vare på minnesteder knyttet til kampene om Narvik. Nettsiden er under arbeid.</p>
+            <p>Den polske foreningen i Narvik er den første som har fått nettside gjennom ordningen. Foreningen samler polakker og alle som er interessert i polsk kultur, og tar vare på minnesteder knyttet til kampene om Narvik. Nettsiden er på norsk og polsk. <a href="https://zwiazekpolakowwnarwiku.no/no/">Se foreningens nettside</a>.</p>
             <figure class="project-shot">
               {picture('prosjekt-polsk-forening-narvik', 'Forsiden til nettsiden for Polsk forening i Narvik', [640, 1280], '(min-width: 60em) 36rem, 100vw', 1280, 800)}
             </figure>
